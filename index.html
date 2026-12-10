@@ -1,568 +1,654 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="kk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>РУССКИЙ ЯЗЫК — ТРЕНАЖЕРКА СЕССИЯ</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Made by BagaMoll</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
-:root{--bg:#f5f4f8;--text:#20202b;--muted:#707181;--line:#e2e1e9;--primary:#6b3fe7;--primary-soft:#f0ebff;--green:#147653;--green-soft:#e9f8f1;--green-line:#7dccaa;--red:#b93448;--red-soft:#fff0f2;--red-line:#e59aa5;--amber:#95610a;--amber-soft:#fff6e2;--amber-line:#e8c276;--shadow:0 20px 60px rgba(38,30,69,.11)}
+:root{--bg:#f3f5fb;--text:#202039;--muted:#6d7084;--line:#dfe2ec;--primary:#5b3bd6;--primary-soft:#eeeaff;--success:#147a52;--success-soft:#e7f7f0;--danger:#bd3545;--danger-soft:#fff0f2;--warning:#a36900;--warning-soft:#fff5d9;--shadow:0 18px 50px rgba(39,31,88,.12)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{min-width:360px;min-height:100vh;margin:0;color:var(--text);background:radial-gradient(circle at 0 0,rgba(107,63,231,.14),transparent 30rem),radial-gradient(circle at 100% 20%,rgba(20,118,83,.08),transparent 28rem),var(--bg);font-family:Manrope,sans-serif}
-button,input{font:inherit}
-button{cursor:pointer}
-.container{width:min(900px,calc(100% - 28px));margin:auto}
+body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(circle at 10% 0%,rgba(110,75,235,.17),transparent 30rem),radial-gradient(circle at 100% 20%,rgba(28,180,136,.1),transparent 25rem),var(--bg);font-family:Inter,Arial,sans-serif;line-height:1.5}
+button,input{font:inherit}button{cursor:pointer}
+.container{width:min(1120px,calc(100% - 28px));margin:auto}
 header{padding:22px 0 8px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:800}
-.logo{display:grid;width:43px;height:43px;place-items:center;border-radius:14px;color:#fff;background:linear-gradient(145deg,#805af0,#4f29bd);box-shadow:0 9px 22px rgba(107,63,231,.27)}
-.brand-title{font-size:16px;font-weight:900;letter-spacing:.02em}
-.brand-subtitle{display:block;color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.08em}
-.intro{padding:22px 0;text-align:center}
-.intro p{max-width:700px;margin:0 auto;color:var(--muted);font-size:14px;line-height:1.65}
-.card,.result{margin:15px 0 55px;padding:clamp(22px,5vw,44px);border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.97);box-shadow:var(--shadow)}
-.progress{height:8px;margin-bottom:9px;overflow:hidden;border-radius:99px;background:#ecebf0}
-.progress div{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--primary),#9576f1);transition:width .25s}
-.progress-row{display:flex;justify-content:space-between;margin-bottom:25px;color:var(--muted);font-size:11px;font-weight:700}
-.meta{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:17px;flex-wrap:wrap}
-.number{padding:7px 12px;border-radius:99px;color:var(--primary);background:var(--primary-soft);font-size:12px;font-weight:800}
-.retry-badge{display:none;padding:7px 12px;border:1px solid var(--amber-line);border-radius:99px;color:var(--amber);background:var(--amber-soft);font-size:12px;font-weight:800}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850}
+.logo{display:grid;width:42px;height:42px;place-items:center;border-radius:13px;color:#fff;background:linear-gradient(135deg,#7659ef,#4523b6);box-shadow:0 8px 20px rgba(91,59,214,.28)}
+.brand small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+.hero{padding:27px 0 22px;text-align:center}
+.hero h1{margin:0 0 10px;font-size:clamp(31px,5vw,52px);line-height:1.08;letter-spacing:-.04em}
+.hero p{max-width:680px;margin:auto;color:var(--muted)}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start;padding:16px 0 55px}
+.sidebar,.question-card,.result-card{border:1px solid rgba(223,226,236,.95);border-radius:22px;background:rgba(255,255,255,.96);box-shadow:var(--shadow)}
+.sidebar{position:sticky;top:16px;padding:19px}
+.sidebar h2{margin:0 0 4px;font-size:16px}
+.sidebar p{margin:0 0 15px;color:var(--muted);font-size:12px}
+.progress{height:9px;overflow:hidden;border-radius:99px;background:#e9eaf1}
+.progress-fill{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#6545dd,#8c70f4);transition:width .25s}
+.progress-text{display:flex;justify-content:space-between;margin:8px 0 16px;color:var(--muted);font-size:12px;font-weight:700}
+.side-stats{display:grid;gap:9px}
+.side-stat{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:#f8f9fd;font-size:13px;font-weight:800}
+.side-stat span{color:var(--muted);font-weight:650}
+.side-stat.good{border-color:#a8dfc9;background:var(--success-soft)}
+.side-stat.good strong{color:var(--success)}
+.side-stat.bad{border-color:#efb6bd;background:var(--danger-soft)}
+.side-stat.bad strong{color:var(--danger)}
+.side-stat.fix{border-color:#edcf86;background:var(--warning-soft)}
+.side-stat.fix strong{color:var(--warning)}
+.shuffle-btn{width:100%;margin-top:16px}
+.question-card{min-height:540px;padding:clamp(22px,4vw,42px)}
+.meta{display:flex;justify-content:space-between;gap:10px;margin-bottom:17px;flex-wrap:wrap;align-items:center}
+.number{padding:6px 11px;border-radius:99px;color:var(--primary);background:var(--primary-soft);font-size:13px;font-weight:800}
+.retry-badge{display:none;padding:6px 11px;border:1px solid #e8c276;border-radius:99px;color:#95610a;background:#fff6e2;font-size:13px;font-weight:800}
 .retry-badge.show{display:inline-block}
-.meta-note{color:var(--muted);font-size:11px;font-weight:700}
-h1{margin:0 0 25px;font-size:clamp(19px,3.4vw,28px);line-height:1.4;letter-spacing:-.025em;white-space:pre-line}
+.instruction{color:var(--muted);font-size:12px;font-weight:700}
+.question-card h2{margin:0 0 24px;font-size:clamp(19px,3vw,27px);line-height:1.3;letter-spacing:-.02em}
 .answers{display:grid;gap:11px}
-.answer{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr) 25px;gap:13px;align-items:center;min-height:64px;padding:12px 16px;border:1.5px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;transition:.18s}
-.answer:hover{border-color:#a892ec;transform:translateY(-1px)}
-.answer input{position:absolute;opacity:0;pointer-events:none}
-.letter{display:grid;width:36px;height:36px;place-items:center;border:1px solid var(--line);border-radius:11px;color:var(--muted);background:#faf9fc;font-size:12px;font-weight:800}
-.answer-text{font-size:14px;font-weight:650;line-height:1.45}
-.status{font-size:20px;font-weight:800;text-align:center}
-.answer.correct{border-color:var(--green-line);background:var(--green-soft)}
-.answer.correct .letter{border-color:var(--green);color:#fff;background:var(--green)}
-.answer.correct .status{color:var(--green)}
-.answer.wrong{border-color:var(--red-line);background:var(--red-soft)}
-.answer.wrong .letter{border-color:var(--red);color:#fff;background:var(--red)}
-.answer.wrong .status{color:var(--red)}
-.answer.locked{cursor:default}
-.answer.locked:hover{transform:none}
-.feedback{display:none;margin-top:18px;padding:15px 17px;border-radius:14px;font-size:13px;font-weight:700}
-.feedback.show{display:block}
-.feedback.good{border:1px solid var(--green-line);color:#105f44;background:var(--green-soft)}
-.feedback.bad{border:1px solid var(--red-line);color:#913144;background:var(--red-soft)}
-.feedback strong{display:block;margin-bottom:4px;font-size:15px}
-.feedback-note{margin-top:6px;font-weight:700;opacity:.85}
-.timer{height:4px;margin-top:11px;overflow:hidden;border-radius:99px;background:rgba(32,32,43,.12)}
-.timer span{display:block;width:100%;height:100%;background:currentColor;transform-origin:left;animation:count linear forwards}
-.controls{display:flex;justify-content:space-between;gap:10px;margin-top:27px;padding-top:21px;border-top:1px solid var(--line)}
-.btn{min-height:46px;padding:0 18px;border:1px solid transparent;border-radius:13px;font-weight:800}
-.btn:disabled{cursor:not-allowed;opacity:.4}
-.secondary{border-color:var(--line);color:var(--text);background:#fff}
-.primary{color:#fff;background:var(--primary);box-shadow:0 8px 20px rgba(107,63,231,.22)}
-.success{color:#fff;background:var(--green)}
+.answer{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr) 26px;gap:13px;align-items:center;min-height:64px;padding:12px 16px;border:1.5px solid var(--line);border-radius:15px;background:#fff;cursor:pointer;transition:.18s}
+.answer:hover{border-color:#a899ed;transform:translateY(-1px)}
+.answer input{position:absolute;opacity:0}
+.letter{display:grid;width:36px;height:36px;place-items:center;border:1px solid var(--line);border-radius:10px;color:var(--muted);background:#f8f9fd;font-size:13px;font-weight:900}
+.answer-text{font-size:15px;font-weight:650}
+.status-icon{font-size:19px;font-weight:900;text-align:center}
+.answer.correct{border-color:#77caaa;background:var(--success-soft);box-shadow:0 0 0 3px rgba(20,122,82,.07)}
+.answer.correct .letter{border-color:var(--success);color:#fff;background:var(--success)}
+.answer.correct .status-icon{color:var(--success)}
+.answer.incorrect{border-color:#e89ba5;background:var(--danger-soft);box-shadow:0 0 0 3px rgba(189,53,69,.06)}
+.answer.incorrect .letter{border-color:var(--danger);color:#fff;background:var(--danger)}
+.answer.incorrect .status-icon{color:var(--danger)}
+.answer.locked{cursor:default}.answer.locked:hover{transform:none}
+.feedback{display:none;margin-top:18px;padding:16px 18px;border-radius:14px}
+.feedback.visible{display:block;animation:reveal .25s ease}
+.feedback.good{border:1px solid #a8dfc9;color:#105e41;background:var(--success-soft)}
+.feedback.bad{border:1px solid #efb6bd;color:#92303c;background:var(--danger-soft)}
+.feedback strong{display:block;margin-bottom:4px;font-size:16px}
+.correct-line{font-weight:800}
+.autobar{height:4px;margin-top:12px;overflow:hidden;border-radius:99px;background:rgba(32,32,57,.12)}
+.autobar i{display:block;width:100%;height:100%;background:currentColor;transform-origin:left;animation:countdown linear forwards}
+.autonote{margin-top:7px;font-size:12px;font-weight:700;opacity:.8}
+@keyframes countdown{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes reveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.controls{display:flex;justify-content:space-between;gap:10px;margin-top:27px;padding-top:22px;border-top:1px solid var(--line)}
+.btn{min-height:45px;padding:0 18px;border:1px solid transparent;border-radius:12px;font-weight:800;transition:.18s}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:disabled{cursor:not-allowed;opacity:.42}
+.btn-secondary{border-color:var(--line);color:var(--text);background:#fff}
+.btn-primary{color:#fff;background:var(--primary);box-shadow:0 7px 18px rgba(91,59,214,.22)}
+.btn-success{color:#fff;background:var(--success)}
+.notice{display:none;margin-top:15px;padding:12px 14px;border:1px solid #edcf86;border-radius:12px;color:var(--warning);background:var(--warning-soft);font-size:13px;font-weight:700}
+.notice.visible{display:block}
 .hidden{display:none!important}
-.result{display:none;text-align:center}
-.result.show{display:block}
-.ring{position:relative;display:grid;width:160px;height:160px;margin:auto;place-items:center;border-radius:50%;background:conic-gradient(var(--primary) 0deg,#ecebf0 0deg)}
-.ring:before{position:absolute;width:126px;height:126px;border-radius:50%;background:#fff;content:""}
-.ring-content{position:relative;z-index:1}
-.ring-content strong{display:block;font-size:34px}
-.ring-content span{color:var(--muted);font-size:11px;font-weight:700}
-.result h2{margin:23px 0 7px;font-size:28px}
-.result p{color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;max-width:620px;margin:25px auto}
-.stat{padding:16px;border:1px solid var(--line);border-radius:14px;background:#faf9fc}
-.stat strong{display:block;font-size:24px}
-.stat span{color:var(--muted);font-size:11px}
+.result-card{display:none;grid-column:2;padding:clamp(25px,5vw,50px);text-align:center}
+.result-card.visible{display:block}
+.score-ring{position:relative;display:grid;width:158px;height:158px;margin:auto;place-items:center;border-radius:50%;background:conic-gradient(var(--primary) 0deg,#e9eaf1 0deg)}
+.score-ring::before{position:absolute;width:124px;height:124px;border-radius:50%;background:#fff;content:""}
+.score{position:relative;z-index:1}
+.score strong{display:block;font-size:33px;line-height:1}
+.score span{color:var(--muted);font-size:12px;font-weight:700}
+.result-card h2{margin:22px 0 7px;font-size:29px}
+.result-card>p{max-width:580px;margin:auto;color:var(--muted)}
+.result-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;max-width:820px;margin:27px auto}
+.result-stat{padding:16px;border:1px solid var(--line);border-radius:14px;background:#f8f9fd}
+.result-stat strong{display:block;font-size:24px}
+.result-stat span{color:var(--muted);font-size:12px}
 .result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-footer{padding:0 0 45px;text-align:center}
-.made{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border:1px solid var(--line);border-radius:99px;background:rgba(255,255,255,.75);color:var(--muted);font-size:12px;font-weight:700}
-.made b{color:var(--primary);font-weight:900;letter-spacing:.02em}
-@keyframes count{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-@media(max-width:560px){
-  .meta,.controls{align-items:stretch;flex-direction:column}
-  .answer{grid-template-columns:33px minmax(0,1fr) 22px;padding:11px}
-  .letter{width:32px;height:32px}
-  .controls .btn,.result-actions .btn{width:100%}
-  .stats{grid-template-columns:1fr}
-}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.sidebar{position:static}.result-card{grid-column:1}}
+@media(max-width:540px){.meta,.controls{align-items:stretch;flex-direction:column}.answer{grid-template-columns:34px minmax(0,1fr) 22px;padding:11px}.letter{width:32px;height:32px}.controls .btn,.result-actions .btn{width:100%}.result-stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
-<header>
-  <div class="container">
-    <div class="brand">
-      <div class="logo">Р</div>
-      <div>
-        <div class="brand-title">РУССКИЙ ЯЗЫК</div>
-        <span class="brand-subtitle">ТРЕНАЖЕРКА СЕССИЯ</span>
-      </div>
+<header><div class="container">
+  <div class="brand">
+    <div class="logo">Ф</div>
+    <div>Философия тесті<small>Сұрақтар мен нұсқалар әр ашқан сайын араласады</small></div>
+  </div>
+</div></header>
+
+<section class="hero" id="hero"><div class="container">
+  <h1>Made by BagaMoll</h1>
+  <p>Нұсқаны таңдаңыз. Дұрыс жауаптан кейін 1,7 секундта келесі сұрақ ашылады. Қате жауаптан кейін 3 секунд көрсетіліп, сол сұрақ 3–4 сұрақтан кейін қайта келеді.</p>
+</div></section>
+
+<main class="container layout" id="quizArea">
+  <aside class="sidebar" id="sidebar">
+    <h2>Тест барысы</h2>
+    <p>Дұрыс және қате жауаптарыңыз осы жерде есептеліп отырады.</p>
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text"><span id="progressLabel">0 / 0</span><span id="progressPercent">0%</span></div>
+    <div class="side-stats">
+      <div class="side-stat good"><span>Дұрыс</span><strong id="sideCorrect">0</strong></div>
+      <div class="side-stat bad"><span>Қате</span><strong id="sideWrong">0</strong></div>
+      <div class="side-stat fix"><span>Түзетілді</span><strong id="sideFixed">0</strong></div>
     </div>
-  </div>
-</header>
+    <button class="btn btn-secondary shuffle-btn" id="shuffleButton" type="button">Жаңа ретпен бастау</button>
+  </aside>
 
-<section class="intro" id="intro">
-  <div class="container">
-    <p>Made by:BagaMoll</p>
-  </div>
-</section>
-
-<main class="container">
-  <section class="card" id="questionCard">
-    <div class="progress"><div id="progressFill"></div></div>
-    <div class="progress-row"><span id="progressText">0 / 0</span><span id="progressPercent">0%</span></div>
-
+  <section class="question-card" id="questionCard">
     <div class="meta">
-      <span class="number" id="questionNumber">Вопрос 1</span>
-      <span class="retry-badge" id="retryBadge">Повтор: исправьте ошибку</span>
-      <span class="meta-note">Выберите один ответ</span>
+      <span class="number" id="questionNumber">1-сұрақ</span>
+      <span class="retry-badge" id="retryBadge">Қайталау: қатені түзетіңіз</span>
+      <span class="instruction">Бір жауапты таңдаңыз</span>
     </div>
-
-    <h1 id="questionTitle"></h1>
+    <h2 id="questionTitle"></h2>
     <div class="answers" id="answers"></div>
     <div class="feedback" id="feedback"></div>
-
+    <div class="notice" id="notice">Нәтижені көру үшін барлық сұраққа жауап беріңіз.</div>
     <div class="controls">
-      <button class="btn secondary" id="previousButton" type="button">← Предыдущий</button>
-      <button class="btn primary" id="nextButton" type="button">Следующий →</button>
-      <button class="btn success hidden" id="submitButton" type="button">Показать результат</button>
+      <button class="btn btn-secondary" id="prevButton" type="button">← Алдыңғы</button>
+      <button class="btn btn-primary" id="nextButton" type="button">Келесі →</button>
+      <button class="btn btn-success hidden" id="submitButton" type="button">Нәтижені шығару</button>
     </div>
   </section>
 
-  <section class="result" id="resultCard">
-    <div class="ring" id="scoreRing">
-      <div class="ring-content">
-        <strong id="scorePercent">0%</strong>
-        <span id="scoreDetail">0 из 0</span>
-      </div>
+  <section class="result-card" id="resultCard">
+    <div class="score-ring" id="scoreRing">
+      <div class="score"><strong id="scorePercent">0%</strong><span id="scorePoints">0 балл</span></div>
     </div>
-    <h2 id="resultTitle">Тест завершён</h2>
+    <h2 id="resultTitle">Тест аяқталды</h2>
     <p id="resultMessage"></p>
-
-    <div class="stats">
-      <div class="stat"><strong id="correctCount">0</strong><span>правильных ответов</span></div>
-      <div class="stat"><strong id="incorrectCount">0</strong><span>ошибок</span></div>
-      <div class="stat"><strong id="fixedCount">0</strong><span>исправлено с повтора</span></div>
+    <div class="result-stats">
+      <div class="result-stat"><strong id="correctCount">0</strong><span>дұрыс жауап</span></div>
+      <div class="result-stat"><strong id="incorrectCount">0</strong><span>қате болған сұрақ</span></div>
+      <div class="result-stat"><strong id="fixedCount">0</strong><span>қайта түзетілді</span></div>
+      <div class="result-stat"><strong id="finalPercent">0%</strong><span>нәтиже</span></div>
     </div>
-
     <div class="result-actions">
-      <button class="btn secondary" id="reviewButton" type="button">Посмотреть ошибки</button>
-      <button class="btn primary" id="restartButton" type="button">Начать заново</button>
+      <button class="btn btn-secondary" id="reviewButton" type="button">Қателерді көру</button>
+      <button class="btn btn-primary" id="restartButton" type="button">Тестті қайта бастау</button>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="container">
-    <span class="made">Сделал <b>BagaMOLL</b></span>
-  </div>
-</footer>
-
 <script>
-const questionBank = [
-{question:"Выделить термин, обозначающий процесс деятельности",options:["Санация","Бренд","Валюта","Банк","Бухгалтер"],answer:"Санация"},
-{question:"Понятийная точность опирается на…",options:["Выразительность речи","Связь «речь-мышление» и существует как соответствие смысла речи ее содержанию и объему выражаемых понятий","Богатство речи","Образность речи","Связь «речь-действительность»"],answer:"Связь «речь-мышление» и существует как соответствие смысла речи ее содержанию и объему выражаемых понятий"},
-{question:"Люди этого типа склонны использовать много слов, чтобы добиться лучшего понимания. Вспоминая что-либо, как бы слышат либо свой собственный голос, либо речь другого",options:["Кинестетический тип","Интровертный тип","Визуальный тип","Аудиальный тип","Мыслительный тип"],answer:"Аудиальный тип"},
-{question:"Речь называют логичной, если…",options:["В ней использована аббревиатура","В ней есть просторечная лексика","В ней есть терминологическая лексика","В ней связи значений, свойственные словам, не противоречат законам логики.","В ней применены различные образные средства"],answer:"В ней связи значений, свойственные словам, не противоречат законам логики."},
-{question:"Психологический принцип, лежащий в основе человеческого поведения, заключающийся в том, что люди обычно стараются отплатить каким-то образом за то,  что предоставил им другой человек, чтобы не прослыть неблагодарным, жадным",options:["Принцип взаимного обмена","Принцип авторитета","Принцип контраста","Принцип благорасположения","Принцип социального доказательства"],answer:"Принцип взаимного обмена"},
-{question:"Спор, представляющий собой внутреннюю полемику",options:["Спор-диалог","Спор-монолог","Спор из-за истины","Спор ради спора","Спор-полилог"],answer:"Спор-монолог"},
-{question:"Обозначить следующую характеристику терминов:\n\nчеткость, ограниченность значения",options:["Однозначность","Четко фиксированное содержание","Дублетность","Точность","Образность"],answer:"Точность"},
-{question:"Отметить пример замечания, предупреждения  в речевом этикете",options:["Моя благодарность не знает границ","Разрешите предложить вам …","Вы отлично выглядите","К большому сожалению вынужден сделать вам замечание…","Я предлагаю вам…"],answer:"К большому сожалению вынужден сделать вам замечание…"},
-{question:"Уловка в споре, когда люди боятся «уронить себя» в глазах окружающих, поэтому вынуждены соглашаться на: «Вам, конечно, известно,  что наука установила…», «неужели вы до сих пор не знаете?»",options:["Ставка на ложный стыд","Ссылка на возраст, образование, положение","Уведение спора в сторону","«Подмазывание аргумента»","Перевод вопроса на точку зрения пользы или вреда"],answer:"Ставка на ложный стыд"},
-{question:"Указать ряд существительных, с которыми слово общего рода умница получает женский род",options:["Мужчина, девочка","Женщина, мужчина","Мальчик, мужчина","Мальчик, женщина","Девочка, женщина"],answer:"Девочка, женщина"},
-{question:"Указать строку с экономическими терминами",options:["Аудитор, валовый национальный продукт","План, конспект","Натуральное число, синус","Модем, сервер","Заявление, доверенность"],answer:"Аудитор, валовый национальный продукт"},
-{question:"Отметить вопросы, которые следует избегать при деловой беседе",options:["Вопросов, на которые собеседник может ответить «нет»","Вопросов, на которые собеседник может ответить «может быть»","Вопросов, на которые собеседник может ответить «подумаю»","Вопросов, на которые собеседник может ответить «да»","Вопросов, на которые собеседник может ответить «возможно»"],answer:"Вопросов, на которые собеседник может ответить «нет»"},
-{question:"Экономический глоссарий:\n\nОбесценение  бумажных денег, падение их покупательской способности, проявляющееся в повышении цен на все товары и услуги",options:["Валюта","Инвестиция","Инфляция","Инновация","Конкуренция"],answer:"Инфляция"},
-{question:"Указать строку с экономическими терминами",options:["Характеристика, доверенность","Педагогика, методика","Стиль, принцип","Операция, квалификация","Маркетинг, тендер"],answer:"Маркетинг, тендер"},
-{question:"Отметить одну из основных функций профессионального языка",options:["Дейктическая функция","Функция воздействия","Передача специальной информации","Экспрессивная функция","Номинативная функция"],answer:"Передача специальной информации"},
-{question:"Характеристика индивида со стороны динамических особенностей его психической деятельности, т.е. темпа, ритма, интенсивности отдельных психических процессов и состояний – это …",options:["Внимание","Темперамент","Воля","Самоанализ","Характер"],answer:"Темперамент"},
-{question:"Выделить строку, не содержащую разновидности спора по цели спора",options:["Спор-монолог","Спор для убеждения кого-либо","Спор из-за истины","Спор ради спора","Спор для победы"],answer:"Спор-монолог"},
-{question:"Выделенное слово является…\n\nФактические инвестиции делятся на запланированные и незапланированные",options:["Математическим термином","Общеупотребительным словом","Медицинским термином","Техническим термином","Экономическим термином"],answer:"Экономическим термином"},
-{question:"Выделенное слово является…\n\nВ бухгалтерском учете для пересчета иностранной валюты в национальную применяется курс, определяемый Центральным банком",options:["Общеупотребительным словом","Математическим термином","Медицинским термином","Техническим термином","Экономическим термином"],answer:"Экономическим термином"},
-{question:"Выделенное слово является…\n\nЧистая конкуренция характеризуется очень большим числом фирм",options:["Медицинским термином","Техническим термином","Общеупотребительным словом","Экономическим термином","Математическим термином"],answer:"Экономическим термином"},
-{question:"Основная функция деловых переговоров – это …",options:["Возможность поговорить","Получение материального вознаграждения","Получение личных выгод","Совместное с партнером обсуждение проблемы","Решение проблем"],answer:"Совместное с партнером обсуждение проблемы"},
-{question:"Полемический прием, цель которого применить брошенную противником реплику в целях усиления собственной аргументации",options:["Прием «апелляция к публике»","Прием «доведение до нелепости», «сведение к абсурду»","Прием «подхвата реплики»","Прием «атака вопросами»","Прием бумеранга, «возвратный удар»"],answer:"Прием «подхвата реплики»"},
-{question:"Профессиональные знания  не имеют государственных, национальных, идеологических и иных границ, поэтому специальный язык стремится к…",options:["Выразительности","Богатству","Интернационализации","Точности","Образности"],answer:"Интернационализации"},
-{question:"Точность характеризует речь со стороны…",options:["Ее содержания","Ее благозвучности","Ее формы","Ее стиля","Ее структуры"],answer:"Ее содержания"},
-{question:"Деловые переговоры – это…",options:["Получение наилучших возможных условий для себя","Возможность заниматься благотворительной деятельностью","Возможность решить свои проблемы","Возможность получить материальное вознаграждение","Основное средство согласованного принятия решений в процессе общения заинтересованных сторон"],answer:"Основное средство согласованного принятия решений в процессе общения заинтересованных сторон"},
-{question:"Выделить термин, обозначающий объект деятельности",options:["Пеня","Фрахт","Акция","Убыток","Чартер"],answer:"Акция"},
-{question:"Указать строку с экономическими терминами",options:["Дефицит, бюджет","Союзы, частицы","Знак, вопрос","Подпись, роспись","Символ, эмблема"],answer:"Дефицит, бюджет"},
-{question:"Выделенное слово является…\n\nПокупатель должен покупать товар у монополиста или обходиться без него",options:["Общеупотребительным словом","Техническим термином","Экономическим термином","Математическим термином","Медицинским термином"],answer:"Общеупотребительным словом"},
-{question:"Указать строку с экономическими терминами",options:["Право, закон","Отношение, исследование","Инфляция, пошлина","Качество, структура","Проект, объект"],answer:"Инфляция, пошлина"},
-{question:"Потребность в собственной терминологии профессионального языка объясняется…",options:["Фонетическими особенностями специального языка","Синтаксическими особенностями специального языка","Морфологическими особенностями специального языка","Бурным образованием новых дисциплин","Лексическими особенностями специального языка"],answer:"Бурным образованием новых дисциплин"},
-{question:"Уместность речи – это…",options:["Такая организация языковых средств, которая помогает установить контакт","Такая организация языковых средств, которая позволяет привлечь внимание слушающего","Такая организация языковых средств, которая содействует установлению контакта между говорящим и слушающим","Такая организация языковых средств, которая отвечает задачам и целям общения","Такая организация языковых средств, которая более всего подходит для ситуации высказывания"],answer:"Такая организация языковых средств, которая более всего подходит для ситуации высказывания"},
-{question:"Выделенное слово является…\n\nПо способу изъятия налоги подразделяются на прямые и косвенные",options:["Общеупотребительным словом","Экономическим термином","Техническим термином","Медицинским термином","Математическим термином"],answer:"Экономическим термином"},
-{question:"Выделить термин, обозначающий субъект деятельности",options:["Аванс","Менеджер","Дисконт","Аннуитет","Полис"],answer:"Менеджер"},
-{question:"Указать на одну из функций профессионального языка",options:["Отражение действительности и хранение знания (эпистемическая функция)","Номинативная функция","Экспрессивная функция","Дейктическая функция","Функция воздействия"],answer:"Отражение действительности и хранение знания (эпистемическая функция)"},
-{question:"Качество речи, заключающееся  в ее разнообразии",options:["Логичность речи","Уместность речи","Чистота речи","Точность речи","Богатство речи"],answer:"Богатство речи"},
-{question:"Психологическое действие на собравшуюся аудиторию начинается…",options:["Во время перерыва","Во время речи","До речи, с момента появления перед публикой","Не возникает вообще","После речи"],answer:"До речи, с момента появления перед публикой"},
-{question:"Указать ряд существительных, с которыми сочетается числительное оба",options:["Ошибка, предложение","Словарь, анкета","Объект, реферат","Резюме, сфера","Цитата, аннотация"],answer:"Объект, реферат"},
-{question:"Экономический глоссарий:\n\nПредложение, поступающее при проведении торгов. Конкурентные торги",options:["Эмбарго","Инфляция","Ипотека","Экспорт","Тендер"],answer:"Тендер"},
-{question:"Существенным признаком делового общения является то, что…",options:["Оно связано с продуктивной деятельностью людей","Оно связано со способом организации деятельности","Оно связано со способом оптимизации деятельности","Оно связано с благотворительной деятельностью","Оно всегда связано с какой-либо предметной деятельностью людей"],answer:"Оно всегда связано с какой-либо предметной деятельностью людей"},
-{question:"Система требований (правил, норм), которые разъясняют, как устанавливать, поддерживать и прерывать контакты с другим человеком в определенной ситуации – это…",options:["Деловые переговоры","Речевой этикет","Деловая переписка","Телефонные переговоры","Деловое общение"],answer:"Речевой этикет"},
-{question:"Указать строку с экономическими терминами",options:["Геометрическая прогрессия, круги Эйлера","Геноцид, геополитика","Мозжечок, нерв","Тариф, инвестиция","Крахмал, раствор"],answer:"Тариф, инвестиция"},
-{question:"Разновидностями спора выступают…",options:["Дебаты, демонстрация, дискуссия","Диспут, выступление, прения","Дебаты, выступление, прения","Дискуссия, диспут, полемика, дебаты","Прения, декламация, диспут"],answer:"Дискуссия, диспут, полемика, дебаты"},
-{question:"Отметить пример выражения приглашения  в речевом этикете",options:["Позвольте пригласить вас…","Разрешите предложить вам …","Приношу мои извинения…","Разделяю вашу печаль…","Вы отлично выглядите"],answer:"Позвольте пригласить вас…"},
-{question:"Экономический глоссарий:\n\nОсобый вид налогов и сборов, взимаемых государством в лице государственных органов за определенные виды услуг",options:["Пошлина","Акция","Лицензия","Аренда","Валюта"],answer:"Пошлина"},
-{question:"Совместная мыслительная деятельность оратора и аудитории называется…",options:["Типом сенсорики индивида","Интеллектуальным сопереживанием","Нормой языка","Деловым общением","Переговорами"],answer:"Интеллектуальным сопереживанием"},
-{question:"Эти люди хорошо запоминают ощущения, движения. Вспоминая, они как бы воссоздают, повторяют движения и ощущения тела. Используют такие фразы как: «мне тяжело…», «взять», «схватить», «ощутить»",options:["Аудиальный тип","Мыслительный тип","Кинестетический тип","Интровертный тип","Визуальный тип"],answer:"Кинестетический тип"},
-{question:"Полемический прием, цель которого повлиять на чувства слушателей, их мнения, интересы, склонить аудиторию на сторону говорящего",options:["Прием «доведение до нелепости», «сведение к абсурду»","Прием «подхвата реплики»","Прием «апелляция к публике»","Прием «атака вопросами»","Прием бумеранга, «возвратный удар»"],answer:"Прием «апелляция к публике»"},
-{question:"Экономический глоссарий:\n\nРазрешение на ввоз или вывоз какого-нибудь товара, на использование изобретения, разрешение на охоту, рыбную ловлю и т.д.",options:["Контракт","Заем","Акт","Договор","Лицензия"],answer:"Лицензия"},
-{question:"Субъект, который отличается низким уровнем психической активности, медлительностью, невыразительностью мимики; трудно переключается с одного вида деятельности на другой и трудно приспосабливается к новым обстоятельствам – это …",options:["Холерик","Меланхолик","Сангвиник","Кинестетический тип","Флегматик"],answer:"Флегматик"},
-{question:"Самым сильным оружием участников дискуссии является…",options:["Контроль и самоконтроль","Дикция участников","Внешний вид участников","Расположение участников",") Заготовленная речь участников"],answer:"Контроль и самоконтроль"},
-{question:"Выделенное слово является…\n\nВ зависимости от объекта исследования различают национальную, региональную и мировую инфляцию",options:["Математическим термином","Общеупотребительным словом","Экономическим термином","Медицинским термином","Техническим термином"],answer:"Экономическим термином"},
-{question:"Указать вариант, в котором даны существительные только женского рода",options:["Аудит, сальдо, деноминация, контракт","Акция, облигация, компенсация, ипотека","Бюджет, дотация, демпинг, рынок","Эмбарго, холдинг, инвестиция, налог","Дилер, лизинг, таможня, импорт, экспорт"],answer:"Акция, облигация, компенсация, ипотека"},
-{question:"Общность психического состояния оратора и аудитории,  взаимопонимание между выступающим и слушателями  называется  …",options:["Норма","Темперамент","Речь","Язык","Контакт"],answer:"Контакт"},
-{question:"Выделенное слово является…\n\nОднако маркетинг имеет и специфические функции",options:["Математическим термином","Общеупотребительным словом","Техническим термином","Экономическим термином","Медицинским термином"],answer:"Экономическим термином"},
-{question:"Психологический принцип, лежащий в основе человеческого поведения, заключающийся в том, что люди охотнее соглашаются выполнить требование тех, кто им знаком и кто им нравится",options:["Принцип благорасположения","Принцип взаимного обмена","Принцип авторитета","Принцип социального доказательства","Принцип контраста"],answer:"Принцип благорасположения"},
-{question:"Отметить фактор, не влияющий на установление контакта между оратором и аудиторией",options:["Актуальность обсуждаемого вопроса","Единство слова и дела","Новизна в освещении данной проблемы","Внешние данные оратора","Интересное содержание выступления"],answer:"Внешние данные оратора"},
-{question:"Психологический принцип, лежащий в основе человеческого поведения, заключающийся в том, что если второй предмет явно отличается от первого, мы будем склонны преувеличивать их различие",options:["Принцип авторитета","Принцип контраста","Принцип социального доказательства","Принцип благорасположения","Принцип взаимного обмена"],answer:"Принцип контраста"},
-{question:"Назвать  качество, которое не относится к этике ведения беседы",options:["Чрезмерно не жестикулируйте","Обсуждайте свое здоровье","Не стремитесь подавлять своей эрудицией","Не смотрите на часы","Не говорите намеками"],answer:"Обсуждайте свое здоровье"},
-{question:"Уловка в споре, когда участники спора в процессе рассуждения смещают время действия, подменяют то, что справедливо для прошлого и настоящего, тем, что произойдет в будущем",options:["Смещение время действия","Переведение спора на противоречия между словом и делом","Ссылка на возраст, образование, положение","Ставка на ложный стыд","Уведение спора в сторону"],answer:"Смещение время действия"},
-{question:"Указать строку с экономическими терминами",options:["Процессор, монитор","Облигация, акциз","Лейкоциты, тромбоциты","Отзыв, тезис","Гипотеза, проблема"],answer:"Облигация, акциз"},
-{question:"Полемический прием, при котором тезис или аргумент обращается против тех, кто их высказал, поражение противника становится очевидным",options:["Прием «атака вопросами»","Прием бумеранга, «возвратный удар»","Прием «доведение до нелепости», «сведение к абсурду»","Прием «апелляция к публике»","Прием «подхвата реплики»"],answer:"Прием бумеранга, «возвратный удар»"},
-{question:"Речь называется правильной, если…",options:["В ней использована аббревиатура","В ней много заимствований, неологизмов","В ней соблюдены все нормы литературного языка","В ней есть просторечная лексика","В ней применены различные образные средства языка"],answer:"В ней соблюдены все нормы литературного языка"},
-{question:"Смысловым ядром специального языка, передающим основную содержательную информацию, являются…",options:["Синтаксис","Морфология","Термины","Фразеология","Профессиональный жаргон"],answer:"Термины"},
-{question:"Указать строку с экономическими терминами",options:["Материал, особенности","Налог, аудит","Пособие, учебник","Решение, компонент","Словосочетание, предложение"],answer:"Налог, аудит"},
-{question:"Профессиональная сфера всегда предполагает обсуждение проблемы, конкретного вопроса или факта, поэтому специальный язык предельно…",options:["Диалогизирован","Образен","Выразителен","Сокращен","Богат"],answer:"Диалогизирован"},
-{question:"Спор, который ведется многими лицами",options:["Спор-монолог","Спор ради спора","Спор-диалог","Спор из-за истины","Спор-полилог"],answer:"Спор-полилог"},
-{question:"Указать строку с экономическими терминами",options:["Гипотеза, исследование","Инфляция, коммивояжер","Файл, программа","Дробь, алгоритм","Резюме, автобиография"],answer:"Инфляция, коммивояжер"},
-{question:"Указать строку с экономическими терминами",options:["Лексика, синтаксис","Ипотека, экспорт","Момент, модель","Глава, параграф","Журнал, книга"],answer:"Ипотека, экспорт"},
-{question:"Выделенное слово является…\n\nПримером служат рынки сельскохозяйственных товаров, фондовая биржа",options:["Математическим термином","Техническим термином","Медицинским термином","Общеупотребительным словом","Экономическим термином"],answer:"Экономическим термином"},
-{question:"Отметить пример выражения благодарности",options:["К большому сожалению вынужден сделать вам замечание…","Позвольте выразить большую благодарность…","Разрешите предложить вам …","Я предлагаю вам…","Вы отлично выглядите"],answer:"Позвольте выразить большую благодарность…"},
-{question:"Уловка в споре, когда участники спора затрудняются с приведениями аргументов, поэтому уводят спор в сторону, например, углубляясь в воспоминания, а также второстепенными вопросами, рассказами на отвлеченные темы",options:["Ссылка на возраст, образование, положение","Перевод вопроса на точку зрения пользы или вреда","Ставка на ложный стыд","Уведение спора в сторону","«Подмазывание аргумента»"],answer:"Уведение спора в сторону"},
-{question:"Уловка в споре, когда участники спора ссылаются на свои заслуги, применяя рассуждения типа: «Вот доживите до моего возраста…», «Займете мое место, тогда и рассуждать будете…»",options:["Ссылка на возраст, образование, положение","Уведение спора в сторону","Перевод вопроса на точку зрения пользы или вреда","Ставка на ложный стыд","«Подмазывание аргумента»"],answer:"Ссылка на возраст, образование, положение"},
-{question:"Экономический глоссарий:\n\nНедостаточность средств, ресурсов в сравнении с ранее намечавшимся, запланированным или необходимым успехом",options:["Дефицит","Депозит","Биржа","Налог","Тариф"],answer:"Дефицит"},
-{question:"Указать строку с экономическими терминами только женского рода",options:["Таможня, монополия","Актив, пассив","Аукцион, бартер","Экспорт, импорт","Тариф, эмбарго"],answer:"Таможня, монополия"},
-{question:"Отметить пример просьбы или совета в речевом этикете",options:["Позвольте выразить благодарность","Могу ли я попросить Вас","Позвольте выразить глубокое соболезнование","Сейчас это невозможно","Разрешите пригласить Вас"],answer:"Могу ли я попросить Вас"},
-{question:"Экономический глоссарий:\n\nВсемирно известная марка; защищенный законодательно продукт",options:["Бренд","Акциз","Ценная бумага","Заем","Вексель"],answer:"Бренд"},
-{question:"Выделить термин, обозначающий сферу деятельности",options:["Маркетолог","Пеня","Счет-фактура","Микроэкономика","Кредит"],answer:"Микроэкономика"},
-{question:"Вид спора, являющийся менее продуктивным  из-за недостаточной аргументированности",options:["Спор-диалог","Спор-полилог","Письменные споры","Организованные споры","Неорганизованные, стихийные споры"],answer:"Неорганизованные, стихийные споры"},
-{question:"Экономический глоссарий:\n\nДоверенное лицо, осуществляющее аудит, проверяющее финансово-хозяйственную деятельность фирм, предприятий",options:["Монополия","Менеджер","Кредит","Аудитор","Маркетолог"],answer:"Аудитор"},
-{question:"Психологический принцип, лежащий в основе человеческого поведения, заключающийся в том, что в людях глубоко укоренилось сознание необходимости повиновения авторитетам",options:["Принцип контраста","Принцип благорасположения","Принцип социального доказательства","Принцип взаимного обмена","Принцип авторитета"],answer:"Принцип авторитета"},
-{question:"Особая функциональная разновидность языка, обслуживающая профессиональную сферу общения.",options:["Мировой язык","Иностранный язык","Профессиональный язык","Литературный язык","Национальный язык"],answer:"Профессиональный язык"},
-{question:"Харизма – это…",options:["Вид политической деятельности, целью которого является воздействие на людей","Доброжелательный и успешный человек","Совокупность правил поведения","Человек, наделенный прекрасными внешними данными","Особое свойство, благодаря которому человека оценивают как одаренного особыми качествами и способного оказывать эффективное влияние на других"],answer:"Особое свойство, благодаря которому человека оценивают как одаренного особыми качествами и способного оказывать эффективное влияние на других"},
-{question:"Специальный язык активно использует дополнительный материал в виде рисунков, чертежей, схем и т.п. Эти средства являются …",options:["Выразительными средствами","Лексическими средствами","Образными средствами","Морфологическими средствами","Невербальными средствами"],answer:"Невербальными средствами"},
-{question:"Создание единого  экономического пространства, обеспечивающего информационное взаимопонимание на национальном и межнациональном уровнях, обеспечивает в специальном языке…",options:["Терминология","Фонетика","Морфология","Фразеология","Синтаксис"],answer:"Терминология"},
-{question:"Субъект, отличающийся высоким уровнем психической активности, энергичностью действий, резкостью, стремительностью, силой движений; склонностью к резким спадам настроений, вспыльчивостью – это …",options:["Флегматик","Холерик","Сангвиник","Меланхолик","Визуальный тип"],answer:"Холерик"},
-{question:"Какие окончания имеют существительные профессор, доктор, директор в именительном  падеже множественного числа",options:["-а","-ы","-и","-ов","-у"],answer:"-а"},
-{question:"Наряду с понятием «специальный язык» существуют понятие …",options:["Профессиональный язык","Национальный язык","Иностранный язык","Мировой язык","Литературный язык"],answer:"Профессиональный язык"},
-{question:"Уловка в споре, когда участники спора переводят спор на противоречия между словом и делом, взглядами противника и его поступками, образом жизни, чем ставят его в неловкое положение",options:["Переведение спора на противоречия между словом и делом","Ставка на ложный стыд","Перевод вопроса на точку зрения пользы или вреда","Ссылка на возраст, образование, положение","«Подмазывание аргумента»"],answer:"Переведение спора на противоречия между словом и делом"},
-{question:"Ряд узкоспециальных терминов",options:["Возможность, сохранение, благо, единица","Демпинг, дефолт, стагфляция, лимит, аудит","Партнер, характеристика, продукция, отношение","Ученый, количество, повышение, устройство","Слово, средство, обмен, курс, воздействие"],answer:"Демпинг, дефолт, стагфляция, лимит, аудит"},
-{question:"Указать строку с экономическими терминами",options:["Сайт, оператор","Цитата, тезис","Уравнение, косинус","Расписка, объявление","Рентабельность, ипотека"],answer:"Рентабельность, ипотека"},
-{question:"Уловка в споре, когда участники спора ссылаются  на мотивы высказывания: «Вы говорите из жалости к …», «Вы преследуете личные интересы…», а также прямые оскорбления, перебивание противника, нежелание слушать оппонента",options:["Смещение время действия","«Чтение в сердцах», оскорбления, «обструкции»","Ставка на ложный стыд","Перевод вопроса на точку зрения пользы или вреда","Переведение спора на противоречия между словом и делом"],answer:"«Чтение в сердцах», оскорбления, «обструкции»"},
-{question:"Отметить пример выражения поздравления  в речевом этикете",options:["Разделяю вашу печаль…","Все будет в порядке","Я предлагаю вам…","Примите мои сердечные поздравления…","Приношу мои извинения…"],answer:"Примите мои сердечные поздравления…"},
-{question:"Выделить одну из функций профессионального языка",options:["Экспрессивная функция","Номинативная функция","Получение нового знания (когнитивная функция)","Функция воздействия","Дейктическая функция"],answer:"Получение нового знания (когнитивная функция)"},
-{question:"Экономический глоссарий:\n\nГосударственное пособие предприятиям, организациям для покрытия каких-либо расходов – это…",options:["Акция","Дотация","Доход","Сальдо","Дисконт"],answer:"Дотация"},
-{question:"Указать строку с экономическими терминами",options:["Синтез, анализ","Безграничный, развитый","Председатель, заместитель","Истоки, выводы","Тендер, банк"],answer:"Тендер, банк"},
-{question:"Указать вариант, в котором даны существительные только мужского рода.",options:["Бонус, гарант, капитал, номинал, доход","Сальдо, предприятие, учреждение, страхование","Карточка, кредит, котировка, фонд, эмбарго","Валюта, девальвация, дотация, прибыль","Государство, демография, общество, субсидия"],answer:"Бонус, гарант, капитал, номинал, доход"},
-{question:"Цель любых переговоров – это…",options:["Получение своей выгоды","Победа при любых условиях","Желание победить","Уничтожение противника","Доверие, взаимопонимание, удовлетворенность"],answer:"Доверие, взаимопонимание, удовлетворенность"},
-{question:"Отметить строку со словами, в которых вместо гласного «е» произносится звук «э»",options:["Ателье, кафе, кодекс","Ренессанс, кодекс","Буфет, ренессанс","Ателье, буфет","Буфет, кафе"],answer:"Ателье, кафе, кодекс"},
-{question:"Деловая коммуникация – это…",options:["Особый вид общения","Особый предмет общения","Особый вид достижения цели","Социально-значимое общение","Особый вид общения, который реализуется в совместной профессионально-предметной деятельности людей и содержание которого определяется социально-значимым предметом общения, взаимным психологическим влиянием субъектов общения и формально ролевым принципом их взаимодействия"],answer:"Особый вид общения, который реализуется в совместной профессионально-предметной деятельности людей и содержание которого определяется социально-значимым предметом общения, взаимным психологическим влиянием субъектов общения и формально ролевым принципом их взаимодействия"},
-{question:"Указать вариант, в котором дано точное определение термину",options:["Слова или словосочетания, называющие специальные понятия какой-либо сферы производства, науки, искусства","Устаревшие слова","Заимствованные слова","Новые слова","Многозначные слова"],answer:"Слова или словосочетания, называющие специальные понятия какой-либо сферы производства, науки, искусства"},
-{question:"Указать ряд существительных, с которыми сочетается числительное обе",options:["Договор, контракт","Документ, карточка","Книга, тетрадь","Пособие, учебник","Вариант, экзамен"],answer:"Книга, тетрадь"},
-{question:"Качество речи, характеризующееся отсутствием лишних слов, слов-паразитов",options:["Выразительность речи","Богатство речи","Чистота речи","Уместность речи","Логичность речи"],answer:"Чистота речи"},
-{question:"Выделенное  слово является…\n\nНесмотря на рост инфляции, банки стимулируют вкладчиков",options:["Медицинским термином","Техническим термином","Математическим термином","Экономическим термином","Общеупотребительным словом"],answer:"Экономическим термином"},
-{question:"Уловка в споре, когда участники спора приводят слабые доводы, сопровождающиеся комплиментами: «Вы, как человек умный, не станете отрицать…», «Всем известна ваша принципиальность и честность, поэтому вы…»",options:["Уведение спора в сторону","Ссылка на возраст, образование, положение","Перевод вопроса на точку зрения пользы или вреда","«Подмазывание аргумента»","Ставка на ложный стыд"],answer:"«Подмазывание аргумента»"},
-{question:"Экономический глоссарий:\n\nСтрахование валютного риска в банковском, биржевом и коммерческом деле",options:["Дисконтная карта","Акция","Хеджирование","Аккредитив","Вексель"],answer:"Хеджирование"},
-{question:"Указать строку с экономическими терминами",options:["Смысл, функционирование","Содержание, модуль","Выражение, сообщение","Употребление, конструкции","Маркетолог, менеджер"],answer:"Маркетолог, менеджер"},
-{question:"Под  деловой  беседой понимают…",options:["Речевое общение между собеседниками, которые говорят об имидже","Речевое общение между собеседниками, которые обмениваются мнениями о погоде","Речевое общение между собеседниками, которые говорят о семейных проблемах","Речевое общение между собеседниками, которые хотят ближе познакомиться","Речевое общение между собеседниками, которые имеют необходимые полномочия от своих организаций и фирм для установления деловых отношений, решения деловых проблем"],answer:"Речевое общение между собеседниками, которые имеют необходимые полномочия от своих организаций и фирм для установления деловых отношений, решения деловых проблем"}
+const bank = [
+  {q:"«Тарих саясатты  жасайды», - деп тұжырымдаған…",o:["Кампанелла","Руссо","Ленин","Гоббс","Макиавелли"],a:"Макиавелли"},
+  {q:"Қайта өрлеу дәуірінің ерекшелігіне жатпайтыны қайсысы",o:["Гелиоцентризм","Пантеизм","Психоанализ","Гуманизм","Утопизм"],a:"Психоанализ"},
+  {q:"Ведаларды аяқтайтын ең соңғы және философиялық бөлімі:",o:["Самхиттер","Араньяктар","Веда","Кшатрилер","Упанишадтар"],a:"Упанишадтар"},
+  {q:"Ренессанс философиясының  маңызды белгісі болып табылатын",o:["Атеизм","Социоцентризм","Теологизм","Антропоцентризм","Космоцентризм"],a:"Антропоцентризм"},
+  {q:"Аксиология бұл:",o:["Құндылықтар туралы ілім","қарама-қарсы екі түпнегіздің теңділігін жариялайтын  философиялық ілім","қайшылықта  болатынын тұжырымдайтын философиялық тәсіл","абсолют барлық  тіршілікті жаратқан шығармашылық бастама","(идея, рух) алғашқы орынға қоятын философиялық бағыт."],a:"Құндылықтар туралы ілім"},
+  {q:"«Өмір сүргендіктен ойлаймын» деген философиялық  пайымдау:",o:["Сократ","Паскаль","Декарт","Аристотель","Спиноза"],a:"Паскаль"},
+  {q:"«Материализм мен идеализмнің арасындағы философиялық пікірталастың ешқандай негізі жоқ, ол мағынасыз. Сондықтан философия материализмнен де, идеализмнен де бас тартып, ғылыми  білімге негізделуі және бет бұруы қажет»- деп пайымдаған философиялық бағыт:",o:["Марксизм","Экзистенциализм","Позитивизм","Иррационализм","Герменевтика"],a:"Позитивизм"},
+  {q:"Қай термин физикалық әлемнен тыс жатқан заттар мен құбылыстарды білдіретін «сезімнен жоғары тұрған» (физикалық әлемнен жоғары тұрған) әлемді зерттейтін ілім ретінде қолданылады?",o:["Онтология","Метафизика","Диалектика","Теоцентризм","Натурфилософия"],a:"Метафизика"},
+  {q:"Батыс Еуропа тарих философиясы шын мәнісінде кімнен басталады?",o:["Ламетриден","Дидродан","Вольтерден","Руссодан","Гоббстан"],a:"Вольтерден"},
+  {q:"Кратилдің ұстазы",o:["Сюнь Цзы","Хайдеггер","Гераклит","Аматэрасу","Рамакришна"],a:"Гераклит"},
+  {q:"Философияны заттардың себептері мен принциптерін тану ғылымы деп түсіндірген ойшыл?",o:["Платон","Бэкон","Диоген","Декарт","Аристотель"],a:"Аристотель"},
+  {q:"Конфуций философиясындағы «есімдерді өзгерту» дегеніміз нені білдіреді?",o:["жеке адамдарды тәрбиелеуді","шындықты түзеуді","атын ауыстыруды","діни текстерді аударуды","мұндай ұғым Конфуцийде жоқ"],a:"шындықты түзеуді"},
+  {q:"Абсолют бұл:",o:["әлемнің түпнегізі мен алғашқы бастамасын, толыққанды жетілген болмысын білдіретін философиялық категория","материя мен сананың арақатынасы мәселесінде сананы (идея, рух) алғашқы орынға қоятын философиялық бағыт","қайшылықта  болатынын тұжырымдайтын философиялық тәсіл","абсолют барлық  тіршілікті жаратқан шығармашылық бастама","қарама-қарсы екі түпнегіздің теңділігін жариялайтын философиялық ілім"],a:"әлемнің түпнегізі мен алғашқы бастамасын, толыққанды жетілген болмысын білдіретін философиялық категория"},
+  {q:"Антикалық философиядан әл-Фараби қабылдаған, маңызды дәстүрдің атауы…",o:["идеализм","материализм","гилозоизм","перипатетизм","мистицизм"],a:"перипатетизм"},
+  {q:"Фетишизм:",o:["әртүрлі заттарға, табиғат құбылыстарына (амулет, тасқа табыну) табыну","грек тілінен аударғанда араласқан, бөлінбеген деген мағына береді","өздерінің шыққан тегін қандай да бір аңмен немесе жануармен байланыстырып, соған табыну","даналыққа құштарлық деген мағынаны білдіреді","аңдарға, жан-жануарларға қасиет беру"],a:"әртүрлі заттарға, табиғат құбылыстарына (амулет, тасқа табыну) табыну"},
+  {q:"Логика бұл:",o:["ойдын дурыс жумыс істеуі туралы ілім","таным, танымның субъектісі мен объектісі, ақиқат туралы ілім","ақыл-ой, формальды ойлау, дұрыс ойлау мен пайымдау, ой-қорытындысын жасау, дәлелдеу туралы ілім","жалпы дүние туралы ілім","адам туралы ілім"],a:"ақыл-ой, формальды ойлау, дұрыс ойлау мен пайымдау, ой-қорытындысын жасау, дәлелдеу туралы ілім"},
+  {q:"Мына ойшылдардың қайсысы танымның мәнімен маңызын түсіну үшін үңгір туралы мифті мысалға келтіреді?",o:["Кант","Ницше","Маркс","Платон","Шопенгауэр"],a:"Платон"},
+  {q:"Будданың «ізгі ақиқаттарының» ішіндегі жоғы?",o:["азаптану бар","азаптанудан босану","азаптанудың себебі","азаптанудан құтылуға болмайды","азаптанудан босануға апаратын жол"],a:"азаптанудан құтылуға болмайды"},
+  {q:"Веда жүйесінен тыс өзіндік материализмін қалыптастырған мектеп:",o:["хатха-йога","пратьяхара","дхьяна","дхарана","чарвака-локаята"],a:"чарвака-локаята"},
+  {q:"Қоғамдық сананың формасына жатпайтынын көрсет.",o:["дін","философия","ақиқат","хұқ","мораль"],a:"ақиқат"},
+  {q:"« … сенің еркіңнің максимасы басқалардың еркінің максимасына сәйкес келетіндей етіп өмір сүр!» және « … сенің тілегің, қалауың жалпыға бірдей өнегелілік заңына сәйкес келетіндей әрекет жаса!»- деп айтылатын категориялық императив авторы?",o:["Г.Гегель","Ф.Бэкон","О.Конт","И.Кант","Ф. Фихте"],a:"И.Кант"},
+  {q:"Құдайды орталық мәселе ретінде қарастыратын философиялық термин:",o:["креационизм","патристика","теоцентризм","схоластика","апологетика"],a:"теоцентризм"},
+  {q:"Майевтика бұл:",o:["өмірдің мәнін түсіну тәсілі","өз бетімен ақиқатты табуға үйрету тәсілі","дұрыс жол табу тәсілі","шынайы болу","жылдам жетістікке жету тәсілі"],a:"өз бетімен ақиқатты табуға үйрету тәсілі"},
+  {q:"Н. Кузанский тұжырымдаған мәселе",o:["ноэзис пен ноэма","танатос пен эрос","субстанция, акциденция","минимум мен максимум","базис пен қондырма"],a:"минимум мен максимум"},
+  {q:"Философияның басты сұрағы:",o:["жаңалық ашу.","диалектика мен метафизика мәселелері.","мифология, дін және философияның өзарақатынасы мәселелері.","ғылым мен діннің арақатынасын зерттеу.","ойлаудың болмысқа, болмыстың ойлауға деген қатынасы."],a:"ойлаудың болмысқа, болмыстың ойлауға деген қатынасы."},
+  {q:"Маркстің көзқарасы бойынша болмысты материядан тысқары қарауға бола ма?",o:["болмыс - бұл сезімдік материя","жоқ","мүмкін","болмыс - бұл заттардың көрінісі","бұндай қатынасты Маркс қарастырған жоқ"],a:"жоқ"},
+  {q:"Экзистенциализмнің негізін  салушы,  «Немесе-Немесе» атты шығарманы жазған:",o:["Жан-Поль Сартр","Карл Ясперс","Гамлет","Серен Кьеркегор","Мартин Хайдеггер"],a:"Серен Кьеркегор"},
+  {q:"Табиғатқа жан бітіру, олардың жаны бар деген ілімнің жалпы атауы",o:["гилозоизм","анархизм","марксизм","либерализм","скотизм"],a:"гилозоизм"},
+  {q:"Мифологиялық дүниетанымнан бастау алған үнді философиясы туралы құнды деректерді бізге жеткізген үнділердің  әдеби ескерткіші:",o:["араньяктар","ведалар","самхиттер","брахмандар","упанишадтар"],a:"ведалар"},
+  {q:"Э. Фромм жеке адамдар келесі мінез-құлықтардың қайсысы арқылы еркіндіктен құтылуға ұмтылуы мүмкін деп болжайды?",o:["конформизм","қоғамдық белсенділік","саяси белсенділік","өзін-өзі көрсету","сыни тұрғыдан ойлау"],a:"конформизм"},
+  {q:"Э. Фроммның пікірінше, адамның бостандықтан қашуға деген ұмтылысының негізгі мотивациясы қандай?",o:["жазадан қорқу","оқшауланудан және жалғыздықтан қорқу","атаққұмарлық","билік пен бақылауға деген ұмтылыс","материалдық байлыққа ұмтылу"],a:"оқшауланудан және жалғыздықтан қорқу"},
+  {q:"Құдайдың жоқтан әлемді жаратқандығы туралы түсінік:",o:["Теогония","Теодицея","Пантеизм","Креационизм","Бұл жерде жоқ"],a:"Креационизм"},
+  {q:"Фейербахтың есімін байланыстыруға болады:",o:["мәңгілік неміс классикалық философиясымен","неміс классикалық философиясының соңымен","бастапқы неміс классикалық философиясын","неміс классикалық философиясының шыңымен","неміс классикалық философиясының ортасымен"],a:"неміс классикалық философиясының соңымен"},
+  {q:"Себептілік қағидасын қолдаған, оны өзінің негізгі идеясы ретінде көрсеткен ойшыл?",o:["Спиноза","Бэкон","Беркли","Ламетри","Юм"],a:"Спиноза"},
+  {q:"«Әлем қандай заңдылықтар негізінде дамиды» деген мәселеге жауап беруші философиялық бағыттар?",o:["диалектика және метафизика","материализм және идеализм","рационализм және иррационализм","аксиология және гедонизм","космоцентризм және натурфилософия"],a:"диалектика және метафизика"},
+  {q:"Дүниетанымның қандай тарихи типтерін бөліп қарастыруға болады?",o:["әдебиет, философия, ғылым","мифология, ғылым","метафизикалық, діни, позитивтік","эпос, пафос, логос","мифология, дін, философия"],a:"мифология, дін, философия"},
+  {q:"Жанның жаңа өмірдегі тағдырын анықтайтын үнді философиясындағы сансара заңы:",o:["атман","сансара","мокшада","шудра","карма"],a:"карма"},
+  {q:"Әділеттілік пен қайырымдылық, парыз, бақыт туралы ілім:",o:["этика","гносеология","әлеуметтік философия","эпистемология","эстетика"],a:"этика"},
+  {q:"Антика дәуіріндегі гелиоцентристік идеяның бастаушысы кім?",o:["Зенон","Анаксимен","Аристарх","Платон","Диоген"],a:"Аристарх"},
+  {q:"Зенонның апориясы қалай аталады?",o:["Ахилл және тасбақалар","Ахилл және ниндзя тасбақасы","Ахиллдің тасбақасы","Ахилл","Ахилл және тасбақа"],a:"Ахилл және тасбақа"},
+  {q:"Таным табиғатын түсіндіруде идеалистік жолды ұстана отырып, «адам танымының мүмкіндіктері шектеулі, ол әлемді тұтастай танып – біле алмайды, сондай – ақ, әлемнің біздің танымымыздан жоғары тұруының өзі адам танымының мүмкіндіктерін шектейді» деп пайымдаған философиялық бағыт?",o:["агностицизм","скептицизм","материализм","идеализм","гностицизм"],a:"агностицизм"},
+  {q:"Дүниенің жаратылуына негіз болған қытай философиясындағы алғашқы бес элемент немесе бес стихия:",o:["сяо","дао","корра","аанг","у-син"],a:"у-син"},
+  {q:"«Айығу кітабы» еңбегінің атворы",o:["Иассауи","Әль-Кинди","Ибн Сина","Баласағұн","Омар  Хайям"],a:"Ибн Сина"},
+  {q:"Аристотель бойынша философия неден басталады?",o:["үйренуден","қорқыныштан","жаңалық ашудан","пікір таластан","таң қалудан"],a:"таң қалудан"},
+  {q:"Даму жылдамдығы өте жоғары, техникалық жағынан өте тез жетіліп және өзгеріп отыратын, қоғамның кез – келген саласында  техника мен технология шешуші рөл атқаратын қоғам типі?",o:["ақпараттық қоғам","индустриалды қоғам","ашық қоғам","техногенді қоғам","жабық қоғам"],a:"техногенді қоғам"},
+  {q:"Конфуцийдің этикалық-саяси көзқарастарының мәні неде?",o:["Жаңа мемлекетті құру жолында","Қоғамның әлеуметтік стратификациясын құруда","Шындықтың әлеуметтік мәселелері","Билеушінің идеалды образын жасауда","Қайырымдылық арқылы басқару теориясында"],a:"Қайырымдылық арқылы басқару теориясында"},
+  {q:"Бэконның таным ерекшеліктерінің бірі?",o:["Схоластиканы сынау","Индуктивтік таным","Бәрі де жатады","Тәжірибені қуаттау","Елестер туралы пікір"],a:"Бәрі де жатады"},
+  {q:"Жэнь бұл:",o:["қатыгездік","достық, бейбітшілік","адамгершілік, адамды сүю","қытай өнері","заң, тәртіп"],a:"адамгершілік, адамды сүю"},
+  {q:"Барлық тіршілік ғарышқа және ғарыш заңдарына тәуелді өмір сүреді деп тұжырымдайтын ілім:",o:["космоцентризм","плюрализм","логика","монизм","материализм"],a:"космоцентризм"},
+  {q:"«Болмыс бар, болмыс емес жоқ» тұжырымын негіздеген",o:["Хабермас","Дильтей","Парменид","Пифагор","Тойнби"],a:"Парменид"},
+  {q:"Буддизм дін бе, әлде философия ма?",o:["буддизм философия да, дін де","философия","сұрақ дұрыс емес.","бұл ғылым","дін"],a:"буддизм философия да, дін де"},
+  {q:"И.Лакатос ғылымның  дамуы үшін қандай концепцияны ұсынды?",o:["ғылыми зерттеу бағдарламаларының  бәсекелестігі","коммуникативті","интегративті","әдістемелік анархизм","ешқандай"],a:"ғылыми зерттеу бағдарламаларының  бәсекелестігі"},
+  {q:"Эрих Фроммның «Бостандықтан қашудың» негізгі тезисі қандай?",o:["бостандық адамды еркіндікке жетелейді","бостандыққа тек экономикалық өркендеу арқылы қол жеткізуге болады","бостандық-қоғам насихаттайтын миф","бостандық оқшаулану мен мазасыздық сезімдеріне әкелуі мүмкін","еркіндік табиғатынан қалаулы"],a:"бостандық оқшаулану мен мазасыздық сезімдеріне әкелуі мүмкін"},
+  {q:"Натурфилософия:",o:["болмыс туралы ілім","тұтастай табиғат туралы ілім","адам туралы ілім","субстанция, құдайылық, абсолют, болмыс пен бейболмыс туралы ілім","жалпы дүние туралы ілім"],a:"тұтастай табиғат туралы ілім"},
+  {q:"Э. Фроммның пікірінше, авторитаризмнің өркендеуіне және бостандықтан қашуға деген ұмтылысқа қандай тарихи оқиғалар ықпал етті?",o:["неонацизм","Еуропадағы фашизмнің өрлеуі","Қайта Өрлеу дәуірі","Өнеркәсіптік революция","Ағарту"],a:"Еуропадағы фашизмнің өрлеуі"},
+  {q:"Фр.Бэконның басты философиялық еңбегі?",o:["Жаңа Атлантида","Жаңа ғылыми әдіс","Ғылымның жаңа идолы","Жаңа Органон","Ғылымға деген жаңа көзқарас"],a:"Жаңа Органон"},
+  {q:"Эпикуршылдар іліміндегі маңызды түсінік қайсысы",o:["Бақыт","тиімділік","пайдалылық","даму","үйлесімділік"],a:"Бақыт"},
+  {q:"Схоластика бұл:",o:["керісінше, универсалилердің шынайы тіршілікетуіне жол бермеді, жалпы ұғымдар заттардан кейін ғанапайда болуы мүмкін","құдай туралы ілім","көзі, дүниенің орталығы ретінде қарастыратын философиялық категория","біле алмайтын болмыс аспектілерін білдіретін схоластикалық философияда пайда болған термин","формальды логикалық мәселеге ерекше қызығушылық танытуымен сипатталатын діни философия"],a:"формальды логикалық мәселеге ерекше қызығушылық танытуымен сипатталатын діни философия"},
+  {q:"Фома Аквинскийдің негізгі философиялық шығармаларының бірі -",o:["дәлелдеу жинағы","құдайды қорғау жинағы","Теология жинағы","Құбыжыққа қарсы жинақтар","Құдай қаласы"],a:"Теология жинағы"},
+  {q:"Өзгермелі жағдайдағы жүйенің өмір сүруге деген қабілетінің ұлғаюы және күрделенуі, жаңа сатыға көтерілуі, төменнен жоғарыға қарай өрлеу?",o:["прогресс","қозғалыс","даму","регресс","құндылық"],a:"прогресс"},
+  {q:"Аристотель аса маңыз берген категория",o:["Тіршілік пен өмір","Форма мен материя","Қажеттілік пен кездейсоқтық","Мүмкіндік пен шындық","Бүтін мен бөлшек"],a:"Форма мен материя"},
+  {q:"Дуализмге қарсы шыға отырып, әлем жалғыз түпнегізден  (не материалдық , не рухани)  жаратылған деп тұжырымдайтын ілім:",o:["монизм","синкретизм","логика","метафизика","идеализм"],a:"монизм"},
+  {q:"Дүниеге көзқарастың ең көне түрі:",o:["аңыз","дін","синкретизм","мифология","философия"],a:"мифология"},
+  {q:"Қауымдық қоғамнан құл иеленушілік қоғамға қарай ауысқан үнді қоғамындағы философиялық ілімдердің беделдісі:",o:["вайшьилер","шудра","брахманизм","кшатрилер","веда"],a:"брахманизм"},
+  {q:"Шәкәрімнің негізгі философиялық шығармасының бірі - «Үш…»",o:["жолдас","дос","адасу","адамгершілік заңдар","анық"],a:"анық"},
+  {q:"Құдайдың жер бетіндегі зұлымдықты жойып жібермейтіндігін ақтап алатын ұстаным",o:["Теогония","Теоцентризм","Теодицея","Телеология","Теософия"],a:"Теодицея"},
+  {q:"Э. Фромм еркіндіктен туындауы мүмкін оқшаулану мен мазасыздық сезімін сипаттау үшін қандай психологиялық терминді қолданады?",o:["невроз","иеліктен шығару","тепе-теңдік","аномия","эгоизм"],a:"иеліктен шығару"},
+  {q:"Лао цзы философиясындағы басты ұғым:",o:["аскетизм","зұлымдыққа күшпен қарсыласу","медитация","жол","дао жолы"],a:"дао жолы"},
+  {q:"Идеализм бұл:",o:["бір-біріне қарама-қарсы екі түпнегіздің теңділігін жариялайтын философиялық ілім","ойлау, оның формалары мен заңдылықтарытуралы ілім","материя мен рухтың біріншілігі мәселесінде сананы (идея, рух) алғашқы орынға қоятын философиялық бағыт","бірте-бірте тұтастай тіршіліктің дамуынбілдіретін ілім","барлық тіршілік ғарышқа және ғарыш заңдарынатәуелді өмір сүреді деп тұжырымдайтын ілім"],a:"материя мен рухтың біріншілігі мәселесінде сананы (идея, рух) алғашқы орынға қоятын философиялық бағыт"},
+  {q:"«Сяо» ережелері дегеніміз не",o:["заң мен биліктің арақатынасы туралы","Адамгершілік туралы","мәңгі жанның қағидалары туралы","өмірдің мәні хақындағы","қайта тірілу жөніндегі қағидаттар"],a:"Адамгершілік туралы"},
+  {q:"«Білім-күш» - деп тұжырымдаған?",o:["Паскаль","Декарт","Спиноза","Р.Бэкон","Фр.Бэкон"],a:"Фр.Бэкон"},
+  {q:"Софизмнің көрнекті өкілі қайсысы",o:["Протагор","Аристипп","Диоген","Хрисипп","Аристарх"],a:"Протагор"},
+  {q:"Эфестік Гераклит, Элейлік Зенон… олардың философиялық көзқарастарын не жақындастырады?",o:["стихиялық идеализм","стихиялық индивидуализм","стихиялық диалектика","стихиялық ғалымдықтары","стихиялар"],a:"стихиялық диалектика"},
+  {q:"Сократ құрмет тұтқан ізгі істердің бірі?",o:["өкініш","әділеттілік","тыныштық","құрмет көрсету","бақыт"],a:"әділеттілік"},
+  {q:"Көне Үнді халықтарындағы жанның көшіп жүретіндігі туралы түсінік қалай аталады?",o:["Эвдемонизм","Атараксия","Скептицизм","Субстанция","Реинкарнация"],a:"Реинкарнация"},
+  {q:"Тарихта ең бірінші рет географиялық детерминизмді зерттеген:",o:["Гердер","Кант","Вольтер","Монтескье","Гумилев"],a:"Монтескье"},
+  {q:"Қай философтың волюнтаризмінде алғашқы өмірлік шынайылық «билікке деген ерік» формасында көрінеді?",o:["В. Дильтей","А. Бергсон","Ф. Ницше","С. Кьеркегор","А. Шопенгауэр"],a:"Ф. Ницше"},
+  {q:"Философия терминінің мәні:",o:["грек тілінен аударғанда «даналыққа құштарлық» деген мағынаны білдіреді","латын тілінен аударғанда “біріктіру,байлау, қайта оралу” деген мағынаны білдіреді","грек тілінен аударғанда онтос-болмыс туралы ілім","грек тілінен аударғанда араласқан, бөлінбеген деген мағына береді","грек тілінен аударғанда «адамды сүю», «адамгершілік» деген мағыналарды білдіреді"],a:"грек тілінен аударғанда «даналыққа құштарлық» деген мағынаны білдіреді"},
+  {q:"Жүйенің өзіндік даму қабілетінің төмендеуі немесе жойылуы, қоршаған орта жағдайын меңгере алмауы, жүйенің құлдырауы.",o:["регресс","культ","прогресс","процесс","даму"],a:"регресс"},
+  {q:"Антика дәуірінде кім алғаш рет философияға болмыс ұғымын енгізеді?",o:["Гераклит","Аристотель","Парменид","Анаксимандр","Зенон"],a:"Парменид"},
+  {q:"Әлемдегі барлық тіршіліктің бір-бірімен тығыз байланыстылығын, бөлінбейтін бірлігін, теңділігін жариялайтын философиялық бағыт бұл:",o:["софистика","субстанция","онтология","синкретизм","метафизика"],a:"синкретизм"},
+  {q:"............ – адам әрекетінің нәтижесі ғана емес, тарихи даму барысында қалыптасқан еңбек тәсілдері, қоғамдық ортада қалыптасқан адамдардың мінез – қылық, жүріс – тұрыс, қарым – қатынастар нормалары, яғни, этикет нормалары, өз эмоцияларыңды, сезімдеріңді көрсету тәсілдері және ойлау деңгейі.",o:["мәдениет","өркениет","ғылым","философия","өнер"],a:"мәдениет"},
+  {q:"«Заттар түйсіктердің комплексі» деп түсінген ойшыл",o:["Дж. Беркли","Маркс","Д. Юм","Гегель","Платон"],a:"Дж. Беркли"},
+  {q:"Бірінші болып барлық тіршілік жер, су, ауа және от деп аталатын төрт стихияның қосындысы екенін айтты:",o:["Леонид","Гераклид","Сократ","Эмпедокл","Аристотель"],a:"Эмпедокл"},
+  {q:"Көркем образдар жүйесі арқылы адамның дүниетанымын, ішкі сезімін, жан – дүниесіндегі құбылыстарды бейнелейтін қоғамдық сана мен адам танымының формасы?",o:["сана","ақыл-ой","өнер","дін","философия"],a:"өнер"},
+  {q:"Антикалық скептицизмнің көрнекті өкілі",o:["Демокрит","Энесидем","Софокл","Кратил","Гомер"],a:"Энесидем"},
+  {q:"Қазақ ағартушыларының басты қарастырған мәселесі:",o:["телеологизм","ирационалдық","метафизикалық","гуманизм","материалистік"],a:"гуманизм"},
+  {q:"Орта  ғасыр философиясының  ағымдары",o:["Номинализм - реализм","Теория - практика","Позитивизм - постпозитивизм","Рационализм - солипсизм","Агностицизм - сенсуализм"],a:"Номинализм - реализм"},
+  {q:"Киниктер ұстанған негізгі құндылық:",o:["материалдық игіліктер","өнер","адамгершілік","әсемдік","асқақтық"],a:"адамгершілік"},
+  {q:"Өзінің «Сизиф туралы аңыз» еңбегінде өмірдің толықтай абсурд екенін айта отырып, адам болмысы оны жеңіп, толықтай бостандыққа жете алатынын айтқан философ?",o:["А. Камю","А. Шопенгауэр","В. Дильтей","С. Кьеркегор","А. Бергсон"],a:"А. Камю"},
+  {q:"Маркстің диалектикасы Гегельден айырмашылығы неде?",o:["ешқандай айырмашылығы жоқ.","ғарыштық философияға жақындығы","дінге қатынасында","оның материалистігінде","оның идеалистілігі"],a:"оның материалистігінде"},
+  {q:"ІХ-ХІІ ғасырдағы араб-мұсылмандық ойшылына жатпайтын кім ?",o:["А.Яссауи","Ғ.Қараш","Ибн Сина","Ибн-Бадж","әл Кинди"],a:"Ғ.Қараш"},
+  {q:"Индивидуалдықты орталық мәселе ретінде көтеретін философиялық кезең:",o:["рационализм","Ренессанс","өмір","конвенционализм","конформизм"],a:"Ренессанс"},
+  {q:"Фалес… қараған кезде грек құдайлары өмір сүруін тоқтатты, - деп жазды Герцен.",o:["аспандағы бұлтқа","гүлдеп тұрған ағашқа","жерге","қоршаған адамдарға","суға"],a:"суға"},
+  {q:"Әл-Фарабиді қалай атады?",o:["Аристотельден кейінгі, екінші ұстаз","Түркілердің екінші философы","Аристотель мектебінің мақтан тұтарлық философы","Араб философы","Аристотельдің ең жақын екінші шәкірті"],a:"Аристотельден кейінгі, екінші ұстаз"},
+  {q:"Туа біткен идеяларды қуаттаған ойшыл?",o:["Декарт","Гераклит","Локк","Спиноза","Юм"],a:"Декарт"},
+  {q:"Бір-біріне қарама-қарсы екі түпнегіздің теңділігін жариялайтын философиялық ілім:",o:["материлизм","диалектика","идеализм","дуализм","абсолют"],a:"дуализм"},
+  {q:"Фр. Бэкон бойынша объективті әлемдегі құбылыстар мен процестерді тура қабылдауға кедергі жасайтын елестер:",o:["идеология","обьектілер","идолдар","заңдар","белгілер"],a:"идолдар"},
+  {q:"Әлемнің түпнегізі мен алғашқы бастамасын, толыққанды жетілген болмысын білдіретін философиялық категория?",o:["Даму","Құдай","Логос","Абсолют","Болмыс"],a:"Абсолют"},
+  {q:"Ортағасыр Еуропа философиясының  сипатты белгілеріне  жататын не?",o:["атеизмге бейімділік","білімсіздік","антропология","теоцентризм","ғылым"],a:"теоцентризм"},
+  {q:"Идеализмге қарсы шыға отырып, әлемніңжаратылуы мәселесінде материяны бірінші орынға қоятын философиялық бағыт:",o:["космоцентризм","софистика","материализм","метафизика","онтология"],a:"материализм"},
+  {q:"Білімді, байлықты, мәдениеттілікті жек көру қай бағытқа тән",o:["Аристотельшілдерге","Киниктерге","Платоншылдарға","Скептиктерге","Киренаиктерге"],a:"Киниктерге"},
+  {q:"Әлемнің гелиоцентрлік ілімін негіздеушілер.",o:["Ф.Бэкон, Т.Гоббс, Д.Локк","Аристотель, Платон, Сократ","Н.Макиавелли, Томас Мор, Томазо Компанелла","Н.Коперник, Дж. Бруно, Г.Галилей","Н.Кузанский, Пико делла Мирандолла, Леонардо да Винчи"],a:"Н.Коперник, Дж. Бруно, Г.Галилей"},
+  {q:"Философиялық концепцияларды идеализм мен материализмге бөлу қандай негіздерде болды?",o:["болмыс немесе сананың біріншілігі","универсалдыққа қатынасы","ерікті","конвенция негіздері","дінге қатынасы"],a:"болмыс немесе сананың біріншілігі"},
+  {q:"Кімнің пікірі бойынша әлем идеалдық мәндер мен заттардың, форма мен материяның бірлігі?",o:["Платон ілімі","Кант","Маркс теориясы","Гегель жүйесі","Аристотель ілімі"],a:"Аристотель ілімі"},
+  {q:"Техногенді қоғам сипаты?",o:["адамға оның саяси және әлеуметтік және табиғи құқықтарын, әртүрлі қажеттіліктері мен мүдделерін, саяси бостандығын қамтамасыз етуге бағытталған мемлекеттен тыс қоғамдық қатынастар мен институттар жүйесі.","қоғамның кез – келген саласында  техника мен технология шешуші рөл атқаратын қоғам типі.","индустриалды қоғамға дейінгі примитивті (қарапайым) қоғам.","Адамды дүниенің орталық мәселесі ретінде қарастыратын философиялық тұжырымдама.","универсумның барлық қасиеттерін, жалпыға бірдей нақтылығын сипаттайтын Гегель философиясындағы басты категория."],a:"қоғамның кез – келген саласында  техника мен технология шешуші рөл атқаратын қоғам типі."},
+  {q:"Тұтастай  тіршіліктің  өз заңдылықтары арқылы дамуын білдіретін ілім:",o:["материализм","аксиология","логика","космоцентризм","диалектика"],a:"диалектика"},
+  {q:"Ортағасырлық философияның бастапқы кезеңі:",o:["мартир","схоластика","аврелий","ориген","патристика"],a:"патристика"},
+  {q:"Әлем жөніндегі әртүрлі ғылымдардың анағұрлым іргелі білімдерінің синтезінің нәтижесі қалай аталады?",o:["парадигма","эклектика","әлемнің ғылыми теориясы","білімнің интеграциясы","ғылыми теория"],a:"парадигма"},
+  {q:"Стоиктер философиясының негізгі өкілдері:",o:["Зенон, Сенека, Эпиктет","Аристотель, Платон, Сократ","Фалес, Анаксимандр, Анаксимен","Пифагор, Диоген, Евклид","Конфуций, Лао цзы, Мэн цзы"],a:"Зенон, Сенека, Эпиктет"},
+  {q:"Әлемдегі жеке заттарған табыну мен құрмет тұту түсінігі",o:["Политеизм","Фетишизм","Магия","Анимизм","Тотемизм"],a:"Фетишизм"},
+  {q:"Әлемнің материалдық бірлігі принципін дәл тұжырымдаған?",o:["Эйнштейн","Эпиктет","Эмпедокл","Эпикур","Энгельс"],a:"Энгельс"},
+  {q:"Онтологияның негізгі мәселелерін Хайдеггер қай еңбегінде қарастырады?",o:["Болмыс және уақыт","Табиғат болмысы және рух болмысы","Болмыс өмір сүру ретінде","Болмыс","Бар болу мен болу"],a:"Болмыс және уақыт"},
+  {q:"Спиноза іліміндегі ақырғы себеп не болып табылады?",o:["Форма","Мазмұн","Мән","Субстанция","Акциденция"],a:"Субстанция"},
+  {q:"Гносеологияның негізгі категориясын көрсетіңіз?",o:["өлшем","ақиқат","субсанция","норма","материя"],a:"ақиқат"},
+  {q:"Көне Антикалық дәуірге жатпайтын ағым",o:["персонализм","эвдемонизм","кинизм","стоицизм","скептицизм"],a:"персонализм"},
+  {q:"ХХ ғасырда философиясындағы адам және тіршілік мәселесін қарастырған бағыт?",o:["экзистенциализм","неопозитивизм","герменевтика","синергетизм","неогегельяншылдық"],a:"экзистенциализм"},
+  {q:"Үнді философиясындағы адамның тіршілік етуінің заңын білдіретін ұғымдар:",o:["дао және мокша","карма, сансара","креационизм","барлығы бостандықта","атман және брахман"],a:"карма, сансара"},
+  {q:"Флавии Юстин қай кезең ойшылы?",o:["Жаңа заман","Орта ғасыр","Қайта өрлеу","Көне Рим","Көне Грек"],a:"Орта ғасыр"},
+  {q:"Киниктер мектебінің өкілі.",o:["Фихте","Фейербах","Диоген","Кант","Шеллинг"],a:"Диоген"},
+  {q:"Адамның дүниеге келген кездегі ақыл-ойы ештеңе жазылмаған таза тақта немесе «ақ қағаз» сияқты, ол тек тәжірибе арқылы мазмұнға толады деген қағидасын ұстанған, ағылшын философы:",o:["В.Соловьев","Т.Гоббс","Дж. Бруно","Н.Коперник","Д.Локк"],a:"Д.Локк"},
+  {q:"Көне Грекиядағы жеті данышпанға қайсысы кірмейді?",o:["Биант","Периандр","Сенека","Питтак","Клеабул"],a:"Сенека"},
+  {q:"«Философия» терминінің пайда болуын кіммен байланыстырады?",o:["Пифагорға","Платонға","Аристотельге","Фалеске","Зенонға"],a:"Пифагорға"},
+  {q:"Өмірін Желмаясына мініп алып, қазақ елі үшін қой үстіне бозторғай жұмыртқалаған, шөбі құнарлы, суы мол  тәуелсіз хандық мемлекет «Жерұйықты» іздеумен өткізген дала философы?",o:["Асан қайғы","Қожа Ахмет Йассауи","Алдар Көсе","Махмұд Қашқари","Қорқыт"],a:"Асан қайғы"},
+  {q:"Құдай әлемді математика, геометрия, музыка т.б. ілімдерді пайдалану арқылы жаратты деп пайымдаған?",o:["Тертуллиан","Кузанский","Бруно","Аквинский","Локк"],a:"Кузанский"},
+  {q:"Орта ғасырдағы араб-мұсылмандық фалсафа дәуіріне жатпайтыны",o:["Мутазилизм","Суфизм","Джайнизм","Калам","Таза ағайындар"],a:"Джайнизм"},
+  {q:"Кең мағынасында – адамдардың өмір сүру әрекеттерінің тарихи даму формасын білдіретін, табиғаттан бөлінген материалды әлемнің бір бөлігі. Ал тар мағынасында – адамзат тарихының  белгілі бір кезеңі?",o:["регресс","тарих","қоғам","ақпараттық қоғам","прогресс"],a:"қоғам"},
+  {q:"Құдайды, қандай да бір құдайылық күштерді, денесіз рухани тіршіліктерді сынап, мүлдем теріске шығарушы философиялық ұстаным?",o:["идеализм","атеизм","материализм","рационализм","фатализм"],a:"атеизм"},
+  {q:"...............- материалды және рухани мәдениеттің қоғамдық даму деңгейі, варварлықтан (жабайылықтан) кейінгі қоғам дамуының жаңа сатысы, қазіргі заманғы қоғамның  ғылыми – техникалық даму  деңгейі.",o:["мәдениет","өнер","ғылым","философия","өркениет"],a:"өркениет"},
+  {q:"Қазіргі ғылыми – техникалық өркениетті сынап, қазіргі техникаландырылған мәдениеттің адамға, адамның гуманды бастамасына  келтірер пайдасынан гөрі зияны басым екенін айта отырып, адамды бастапқы өмірлік шынайылықтар мен құндылықтарға қайта оралуға шақырған философиялық бағыт?",o:["ғылым философиясы","аксиология","гедонизм","дін философиясы","өмір философиясы"],a:"өмір философиясы"},
+  {q:"Тотемизм:",o:["әртүрлі заттарға, табиғат құбылыстарына (амулет, тасқа табыну) табыну","грек тілінен аударғанда онтос-болмыс туралы ілім","... термині грек тілінен аударғанда «филео»- құштарлық және «софия» даналық","өздерінің шыққан тегін қандай да бір аңмен немесе жануармен байланыстырып, соған табыну","аңдарға, жан-жануарларға қасиет беру"],a:"өздерінің шыққан тегін қандай да бір аңмен немесе жануармен байланыстырып, соған табыну"},
+  {q:"«Өзіңді өзің таны»-деген философиялық көзқарас?",o:["Гераклиттікі","Платондікі","Сократтікі","Аристотельдікі","Демокриттікі"],a:"Сократтікі"},
+  {q:"Э. Фроммның пікірінше, жеке адамның бостандығын дамытуға қандай қоғамдық құрылым немесе жүйе ықпал етеді?",o:["коммунизм","социализм","тоталитаризм","капитализм","феодализм"],a:"капитализм"},
+  {q:"Фанатизм бұл:",o:["қандай да бір идеяларды, принциптерді, нормаларды ешқандай сынамай өзіне сіңіру","әлемдегі барлық тіршілік бір-бірімен тығыз байланыстылығын, бөлінбейтін бірлігін, теңділігін жариялайтын философиялық бағыт бұл","өнегелілік туралы ілім","болмыс туралы ілім","лат. – жасалынып болған, істелінген"],a:"қандай да бір идеяларды, принциптерді, нормаларды ешқандай сынамай өзіне сіңіру"},
+  {q:"Философияның қандай анықтамасы мүлдем дұрыс емес?",o:["философия-қоғам,табиғат және әлем дамуының жалпы заңдылықтары туралы дүниетаным формасы","философия- бұл жеке теория","философия-бұл ойларға толы, дәуір","философия- бұл мәдениеттің квинтэссенциясы","философия- бұл дүниетаным"],a:"философия- бұл жеке теория"},
+  {q:"Философияның саласына қайсысы жатпайды",o:["Онтология","Космология","Аксиология","Гносеология","Физиология"],a:"Физиология"},
+  {q:"Платон құрған философиялық мектеп?",o:["Агора","Афина диалектиктері","Академия","Лицей","Гимназия"],a:"Академия"},
+  {q:"Аристотель  ұсынған  адамның  анықтамасы:",o:["Адам адамға қасқыр","Адам - эволюция  жемісі","Адам - табиғат  құдайы","Адам - қоғамдық  жануар","Адам – биоәлеуметтік жан иесі"],a:"Адам - қоғамдық  жануар"},
+  {q:"Философияның пайда болуына ықпал еткен, ислам әлеміндегі елдерге қатысты ілім:",o:["мутазилизм","гегельяншылдық","суфизм","поэзия","мистикалық ағым"],a:"мутазилизм"},
+  {q:"Софистикалық мектептің мақсаты неде?",o:["философияның дүниетанымдық мақсатын дәлелдеу","сөздерді ойнату арқылы шындықтың бұрмалау","жанның мәңгілігін негіздеу","Өлім мен өмір туралы толғаныс","құдайдың өмір сүретіндігін дәйектеу"],a:"сөздерді ойнату арқылы шындықтың бұрмалау"},
+  {q:"Ежелгі гректер мен римдіктердің тарихы, мәдениеті және философиясы:",o:["Демократия","Иррационализм","Гедонизм","Антика","Брахманизм"],a:"Антика"},
+  {q:"Философиялық дүниетаным қай елде қалыптасты?",o:["Ежелгі Грецияда, Қытайда және Египетте","Бір уақытта ежелгі Үнді, Қытай және Грецияда","Еуропада","Бір уақытта Ежелгі Қытайда және Үндістанда","Бір уақытта Ежелгі Үндістанда, Қытайда және  Вавилонда"],a:"Бір уақытта ежелгі Үнді, Қытай және Грецияда"},
+  {q:"Діни ілімдерді ақтап алатын орта ғасырда пайда болған бағыт",o:["Гедонизм","Апологетика","Афанасьевшілдер","Катафатика","Эвдемнизм"],a:"Апологетика"},
+  {q:"Ортағасыр Еуропа философиясының сипатты белгілеріне тән емес не?",o:["иррационализм","имморализм","креоционизм","провиденциализм","теоцентризм"],a:"имморализм"},
+  {q:"Плюрализм бұл:",o:["дүниенің бірнеше немесе көптеген түпнегіздері, субстанциялары бар екенін жариялайтын философиялық бағыт","болмыстың сезімнен жоғары тұрған бастамасы мен принциптері туралы философиялық ілім","адамзаттың тиімді әрекеттері туралы ғылым.","бір-бірімен тығыз байланыстылығын, бөлінбейтін бірлігін, теңділігін жариялайтын философиялық бағыт","бір нәрсенің негізінде жатқан мән, оның ішкі бірлігі тұрғысынан қарастырылатын объективті шындық"],a:"дүниенің бірнеше немесе көптеген түпнегіздері, субстанциялары бар екенін жариялайтын философиялық бағыт"},
+  {q:"Қайта Өрлеу дәуірінде бастапқы әлеуметтік утопияға философиялық көзқараспен ден қойған…",o:["Данте","Петрарки","Томас Мор","Лоренцо Валло","Эразм Роттердамский"],a:"Томас Мор"},
+  {q:"Метафизика бұл:",o:["кеңістік пен уақыттағы материалды болмыс туралы ілім","ақыл-ой, формальды ойлау, дұрыс ойлау мен пайымдау, ой-қорытындысын жасау","болмыстың жалпы теориясы","құдайылық, абсолют, бейболмыс туралы ілім","тәсілдері, білімнің субъектісі мен объектісі, ақиқат туралы ілім"],a:"құдайылық, абсолют, бейболмыс туралы ілім"},
+  {q:"Абай философиясының орталық мәселесі -",o:["адам және адам бол","дін және психология","онтология және диалектика","методология және методика","таным және ғылым"],a:"адам және адам бол"},
+  {q:"Лоренцо Валланың ұстанған бағыты",o:["гераклитшілдік","аристотелшілдік","пифагоршылдық","платоншылдық","эпикуршылдық"],a:"эпикуршылдық"},
+  {q:"Софизм мектебінің өкілі",o:["Фалес","Зенон","Кратил","Горгии","Эвдокс"],a:"Горгии"},
+  {q:"Хайдеггер бойынша дүниені жақсы тану үшін не істеу керек?",o:["философтардан  кеңес алу","құдайдан сұрау","адамдардан еш нәрсе сұрамау","болмысты талдау","ғалымдардан  кеңес алу"],a:"болмысты талдау"}
 ];
 
-const DELAY_CORRECT=1700;
-const DELAY_WRONG=3000;
-const RETRY_MIN=3;
-const RETRY_MAX=4;
+const DELAY_CORRECT = 1700;
+const DELAY_WRONG = 3000;
+const RETRY_MIN = 3;
+const RETRY_MAX = 4;
+const POINTS_PER_QUESTION = 4;
 
-let questions=[];
-let order=[];
-let position=0;
-let timer=null;
-let fixedCount=0;
-const $=id=>document.getElementById(id);
+let questions = [];
+let order = [];
+let position = 0;
+let autoTimer = null;
+let fixedCount = 0;
+const $ = id => document.getElementById(id);
 
-function shuffle(items){
-  const copy=items.slice();
-  for(let i=copy.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [copy[i],copy[j]]=[copy[j],copy[i]];
+function shuffle(list){
+  const a = list.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
   }
-  return copy;
+  return a;
 }
 
-function startQuiz(){
-  questions=shuffle(questionBank).map(item=>({
-    question:item.question,
-    options:shuffle(item.options),
-    answer:item.answer,
-    selected:null,
-    attempts:0,
-    wasWrong:false
+function buildQuiz(){
+  questions = shuffle(bank).map(item => ({
+    q: item.q,
+    o: shuffle(item.o),
+    a: item.a,
+    selected: null,
+    attempts: 0,
+    wasWrong: false
   }));
-  order=questions.map((item,index)=>index);
-  position=0;
-  fixedCount=0;
+  order = questions.map((_, index) => index);
+  position = 0;
+  fixedCount = 0;
 }
 
 function currentIndex(){
   return order[position];
 }
 
-function currentQuestion(){
+function currentItem(){
   return questions[currentIndex()];
 }
 
-function isCorrect(item,answerIndex){
-  return item.options[answerIndex]===item.answer;
+function isItemCorrect(item){
+  return item.selected !== null && item.o[item.selected] === item.a;
 }
 
-function stopTimer(){
-  if(timer){
-    clearTimeout(timer);
-    timer=null;
+function cancelAuto(){
+  if(autoTimer){
+    clearTimeout(autoTimer);
+    autoTimer = null;
   }
 }
 
 function scheduleRetry(questionIndex){
-  const gap=RETRY_MIN+Math.floor(Math.random()*(RETRY_MAX-RETRY_MIN+1));
-  let target=position+gap;
-  if(target>order.length)target=order.length;
-  order.splice(target,0,questionIndex);
+  const gap = RETRY_MIN + Math.floor(Math.random() * (RETRY_MAX - RETRY_MIN + 1));
+  let target = position + gap;
+  if(target > order.length) target = order.length;
+  order.splice(target, 0, questionIndex);
 }
 
-function answeredCount(){
-  return questions.filter(item=>item.selected!==null&&isCorrect(item,item.selected)).length;
+function solvedCount(){
+  return questions.filter(item => isItemCorrect(item)).length;
 }
 
-function allResolved(){
-  return questions.every(item=>item.selected!==null&&isCorrect(item,item.selected));
+function wrongCount(){
+  return questions.filter(item => item.wasWrong).length;
 }
 
-function render(auto=false){
-  const item=currentQuestion();
-  const selected=item.selected;
-  const answered=selected!==null;
+function render(opts){
+  opts = opts || {};
+  const item = currentItem();
+  const selected = item.selected;
+  const answered = selected !== null;
 
-  $("questionNumber").textContent=`Вопрос ${position+1} из ${order.length}`;
-  $("retryBadge").classList.toggle("show",item.attempts>0&&!answered);
-  $("questionTitle").textContent=item.question;
+  $("questionNumber").textContent = `${position + 1}-сұрақ / ${order.length}`;
+  $("questionTitle").textContent = item.q;
+  $("retryBadge").classList.toggle("show", item.attempts > 0 && !answered);
 
-  const box=$("answers");
-  box.innerHTML="";
+  const box = $("answers");
+  box.innerHTML = "";
 
-  item.options.forEach((option,index)=>{
-    const correct=option===item.answer;
-    const label=document.createElement("label");
-    label.className="answer";
+  item.o.forEach((opt, idx) => {
+    const right = opt === item.a;
+    const lbl = document.createElement("label");
+    lbl.className = "answer";
 
     if(answered){
-      label.classList.add("locked");
-      if(correct)label.classList.add("correct");
-      else if(index===selected)label.classList.add("wrong");
+      lbl.classList.add("locked");
+      if(right) lbl.classList.add("correct");
+      else if(idx === selected) lbl.classList.add("incorrect");
     }
 
-    const input=document.createElement("input");
-    input.type="radio";
-    input.name=`question-${position}`;
-    input.checked=selected===index;
-    input.disabled=answered;
-    input.addEventListener("change",()=>selectAnswer(index));
+    const inp = document.createElement("input");
+    inp.type = "radio";
+    inp.name = `q-${position}`;
+    inp.disabled = answered;
+    inp.checked = selected === idx;
+    inp.addEventListener("change", () => selectAnswer(idx));
 
-    const letter=document.createElement("span");
-    letter.className="letter";
-    letter.textContent=String.fromCharCode(65+index);
+    const lt = document.createElement("span");
+    lt.className = "letter";
+    lt.textContent = String.fromCharCode(65 + idx);
 
-    const text=document.createElement("span");
-    text.className="answer-text";
-    text.textContent=option;
+    const tx = document.createElement("span");
+    tx.className = "answer-text";
+    tx.textContent = opt;
 
-    const status=document.createElement("span");
-    status.className="status";
-    if(answered&&correct)status.textContent="✓";
-    else if(answered&&index===selected)status.textContent="×";
+    const ic = document.createElement("span");
+    ic.className = "status-icon";
+    if(answered && right) ic.textContent = "✓";
+    else if(answered && idx === selected) ic.textContent = "×";
 
-    label.append(input,letter,text,status);
-    box.appendChild(label);
+    lbl.append(inp, lt, tx, ic);
+    box.appendChild(lbl);
   });
 
-  showFeedback(auto);
+  showFeedback(opts.auto === true);
 
-  $("previousButton").disabled=position===0;
-  const last=position===order.length-1;
-  $("nextButton").classList.toggle("hidden",last);
-  $("submitButton").classList.toggle("hidden",!last);
+  $("prevButton").disabled = position === 0;
+  const last = position === order.length - 1;
+  $("nextButton").classList.toggle("hidden", last);
+  $("submitButton").classList.toggle("hidden", !last);
 
   updateProgress();
 }
 
-function selectAnswer(index){
-  const item=currentQuestion();
-  if(item.selected!==null)return;
+function selectAnswer(idx){
+  const item = currentItem();
+  if(item.selected !== null) return;
 
-  const questionIndex=currentIndex();
-  const correct=isCorrect(item,index);
+  const questionIndex = currentIndex();
+  item.selected = idx;
+  item.attempts += 1;
 
-  item.selected=index;
-  item.attempts+=1;
+  const correct = isItemCorrect(item);
 
-  if(correct&&item.wasWrong)fixedCount+=1;
+  if(correct && item.wasWrong) fixedCount += 1;
+
   if(!correct){
-    item.wasWrong=true;
+    item.wasWrong = true;
     scheduleRetry(questionIndex);
   }
 
-  const delay=correct?DELAY_CORRECT:DELAY_WRONG;
+  $("notice").classList.remove("visible");
+  render({auto:true});
+  cancelAuto();
 
-  render(true);
-  stopTimer();
+  const delay = correct ? DELAY_CORRECT : DELAY_WRONG;
 
-  timer=setTimeout(()=>{
-    timer=null;
-    if(!correct)item.selected=null;
+  autoTimer = setTimeout(() => {
+    autoTimer = null;
 
-    if(position<order.length-1){
-      position+=1;
-      render();
-      $("questionCard").scrollIntoView({behavior:"smooth",block:"start"});
-    }else{
-      showResult();
+    if(!correct){
+      item.selected = null;
     }
-  },delay);
+
+    if(position < order.length - 1){
+      position += 1;
+      render();
+      $("questionCard").scrollIntoView({behavior:"smooth", block:"start"});
+    }else{
+      showResults();
+    }
+  }, delay);
 }
 
-function showFeedback(auto){
-  const item=currentQuestion();
-  const selected=item.selected;
-  const feedback=$("feedback");
-  feedback.className="feedback";
-  feedback.innerHTML="";
+function showFeedback(withCountdown){
+  const item = currentItem();
+  const selected = item.selected;
+  const fb = $("feedback");
 
-  if(selected===null)return;
+  fb.className = "feedback";
+  fb.innerHTML = "";
 
-  const correct=isCorrect(item,selected);
-  feedback.classList.add("show",correct?"good":"bad");
+  if(selected === null) return;
 
-  const title=document.createElement("strong");
-  title.textContent=correct?"✓ Правильный ответ":"× Неправильный ответ";
+  const ok = isItemCorrect(item);
 
-  const answer=document.createElement("div");
-  answer.textContent=`Правильный ответ: ${item.answer}`;
+  fb.classList.add("visible", ok ? "good" : "bad");
 
-  feedback.append(title,answer);
+  const t = document.createElement("strong");
+  t.textContent = ok ? "✓ Дұрыс жауап!" : "× Қате жауап";
 
-  if(!correct){
-    const note=document.createElement("div");
-    note.className="feedback-note";
-    note.textContent="Этот вопрос вернётся через 3–4 вопроса: будет шанс исправить ошибку.";
-    feedback.appendChild(note);
+  const cl = document.createElement("p");
+  cl.className = "correct-line";
+  cl.textContent = `Дұрыс жауап: ${item.a}`;
+
+  fb.append(t, cl);
+
+  const note = document.createElement("div");
+  note.className = "autonote";
+
+  if(!ok){
+    note.textContent = "Бұл сұрақ 3–4 сұрақтан кейін қайта келеді. Сол кезде қатені түзете аласыз.";
+    fb.appendChild(note);
   }else if(item.wasWrong){
-    const note=document.createElement("div");
-    note.className="feedback-note";
-    note.textContent="Ошибка исправлена.";
-    feedback.appendChild(note);
+    note.textContent = "Қате түзетілді.";
+    fb.appendChild(note);
+  }else if(withCountdown){
+    note.textContent = position < order.length - 1 ? "Келесі сұраққа өтіп жатырмыз…" : "Нәтиже дайындалып жатыр…";
+    fb.appendChild(note);
   }
 
-  if(auto){
-    const delay=correct?DELAY_CORRECT:DELAY_WRONG;
-    const progress=document.createElement("div");
-    progress.className="timer";
-    const bar=document.createElement("span");
-    bar.style.animationDuration=`${delay}ms`;
-    progress.appendChild(bar);
-    feedback.appendChild(progress);
+  if(withCountdown){
+    const delay = ok ? DELAY_CORRECT : DELAY_WRONG;
+    const bar = document.createElement("div");
+    bar.className = "autobar";
+    const inner = document.createElement("i");
+    inner.style.animationDuration = `${delay}ms`;
+    bar.appendChild(inner);
+    fb.appendChild(bar);
   }
 }
 
 function updateProgress(){
-  const solved=answeredCount();
-  const percent=Math.round(solved/questions.length*100);
-
-  $("progressFill").style.width=`${percent}%`;
-  $("progressText").textContent=`${solved} / ${questions.length}`;
-  $("progressPercent").textContent=`${percent}%`;
+  const solved = solvedCount();
+  const wrong = wrongCount();
+  const p = Math.round(solved / questions.length * 100);
+  $("progressFill").style.width = `${p}%`;
+  $("progressLabel").textContent = `${solved} / ${questions.length}`;
+  $("progressPercent").textContent = `${p}%`;
+  $("sideCorrect").textContent = solved;
+  $("sideWrong").textContent = wrong;
+  $("sideFixed").textContent = fixedCount;
 }
 
-function showResult(){
-  stopTimer();
+function showResults(){
+  cancelAuto();
 
-  const total=questions.length;
-  const correct=answeredCount();
-  const wrong=questions.filter(item=>item.wasWrong).length;
-  const percent=Math.round(correct/total*100);
-  const degrees=percent*3.6;
-
-  $("questionCard").classList.add("hidden");
-  $("intro").classList.add("hidden");
-  $("resultCard").classList.add("show");
-
-  $("scoreRing").style.background=`conic-gradient(var(--primary) 0deg ${degrees}deg,#ecebf0 ${degrees}deg 360deg)`;
-  $("scorePercent").textContent=`${percent}%`;
-  $("scoreDetail").textContent=`${correct} из ${total}`;
-  $("correctCount").textContent=correct;
-  $("incorrectCount").textContent=wrong;
-  $("fixedCount").textContent=fixedCount;
-
-  if(percent>=90){
-    $("resultTitle").textContent="Отличный результат!";
-    $("resultMessage").textContent="Почти все вопросы закрыты правильно.";
-  }else if(percent>=75){
-    $("resultTitle").textContent="Хороший результат!";
-    $("resultMessage").textContent="Основные темы усвоены хорошо.";
-  }else if(percent>=50){
-    $("resultTitle").textContent="Средний результат";
-    $("resultMessage").textContent="Просмотрите ошибки и повторите некоторые темы.";
-  }else{
-    $("resultTitle").textContent="Нужно повторить материал";
-    $("resultMessage").textContent="Просмотрите ошибки и пройдите тест ещё раз.";
+  const notSolved = questions.findIndex(item => !isItemCorrect(item));
+  if(notSolved !== -1){
+    const foundPosition = order.findIndex(index => index === notSolved);
+    position = foundPosition !== -1 ? foundPosition : 0;
+    render();
+    $("notice").classList.add("visible");
+    $("questionCard").scrollIntoView({behavior:"smooth", block:"start"});
+    return;
   }
 
-  window.scrollTo({top:0,behavior:"smooth"});
+  const correct = solvedCount();
+  const total = questions.length;
+  const wrong = wrongCount();
+  const pct = Math.round(correct / total * 100);
+  const deg = pct * 3.6;
+
+  $("questionCard").classList.add("hidden");
+  $("sidebar").classList.add("hidden");
+  $("hero").classList.add("hidden");
+  $("resultCard").classList.add("visible");
+
+  $("scoreRing").style.background = `conic-gradient(var(--primary) 0deg ${deg}deg,#e9eaf1 ${deg}deg 360deg)`;
+  $("scorePercent").textContent = `${pct}%`;
+  $("scorePoints").textContent = `${correct * POINTS_PER_QUESTION} / ${total * POINTS_PER_QUESTION} балл`;
+  $("correctCount").textContent = correct;
+  $("incorrectCount").textContent = wrong;
+  $("fixedCount").textContent = fixedCount;
+  $("finalPercent").textContent = `${pct}%`;
+
+  const title = $("resultTitle");
+  const msg = $("resultMessage");
+
+  if(pct >= 90){
+    title.textContent = "Өте жақсы нәтиже!";
+    msg.textContent = "Философия тақырыптарын өте жақсы меңгергенсіз.";
+  }else if(pct >= 75){
+    title.textContent = "Жақсы нәтиже!";
+    msg.textContent = "Негізгі тақырыптарды жақсы білесіз.";
+  }else if(pct >= 50){
+    title.textContent = "Орташа нәтиже";
+    msg.textContent = "Кейбір тақырыптарды қайта қарастырған дұрыс.";
+  }else{
+    title.textContent = "Қайталау қажет";
+    msg.textContent = "Сұрақтарды қайта қарап, тестті қайта орындап көріңіз.";
+  }
+
+  window.scrollTo({top:0, behavior:"smooth"});
 }
 
 function reviewErrors(){
-  const firstWrong=order.findIndex(index=>questions[index].wasWrong);
-  position=firstWrong!==-1?firstWrong:0;
+  const firstWrongIndex = order.findIndex(index => questions[index].wasWrong);
 
-  $("resultCard").classList.remove("show");
+  position = firstWrongIndex !== -1 ? firstWrongIndex : 0;
+
+  $("resultCard").classList.remove("visible");
   $("questionCard").classList.remove("hidden");
-  $("intro").classList.remove("hidden");
+  $("sidebar").classList.remove("hidden");
+  $("hero").classList.remove("hidden");
 
   render();
-  $("questionCard").scrollIntoView({behavior:"smooth",block:"start"});
+  $("questionCard").scrollIntoView({behavior:"smooth", block:"start"});
 }
 
 function restart(){
-  stopTimer();
-  startQuiz();
+  cancelAuto();
+  buildQuiz();
 
-  $("resultCard").classList.remove("show");
+  $("resultCard").classList.remove("visible");
   $("questionCard").classList.remove("hidden");
-  $("intro").classList.remove("hidden");
+  $("sidebar").classList.remove("hidden");
+  $("hero").classList.remove("hidden");
+  $("notice").classList.remove("visible");
 
   render();
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo({top:0, behavior:"smooth"});
 }
 
-$("previousButton").addEventListener("click",()=>{
-  stopTimer();
-  if(position>0){
-    position-=1;
+$("prevButton").addEventListener("click", () => {
+  cancelAuto();
+  if(position > 0){
+    position -= 1;
+    $("notice").classList.remove("visible");
     render();
   }
 });
 
-$("nextButton").addEventListener("click",()=>{
-  stopTimer();
-  if(position<order.length-1){
-    position+=1;
+$("nextButton").addEventListener("click", () => {
+  cancelAuto();
+  if(position < order.length - 1){
+    position += 1;
+    $("notice").classList.remove("visible");
     render();
   }
 });
 
-$("submitButton").addEventListener("click",showResult);
-$("reviewButton").addEventListener("click",reviewErrors);
-$("restartButton").addEventListener("click",restart);
+$("submitButton").addEventListener("click", showResults);
+$("restartButton").addEventListener("click", restart);
+$("reviewButton").addEventListener("click", reviewErrors);
+$("shuffleButton").addEventListener("click", () => {
+  if(questions.some(item => item.selected !== null) && !confirm("Тест жаңа ретпен басынан басталады. Жалғастырасыз ба?")) return;
+  restart();
+});
 
-startQuiz();
+buildQuiz();
 render();
 </script>
 </body>
