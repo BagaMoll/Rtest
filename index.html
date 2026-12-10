@@ -6,7 +6,7 @@
 <title>РУССКИЙ ЯЗЫК — ТРЕНАЖЕРКА СЕССИЯ</title>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
-:root{--bg:#f5f4f8;--text:#20202b;--muted:#707181;--line:#e2e1e9;--primary:#6b3fe7;--primary-soft:#f0ebff;--green:#147653;--green-soft:#e9f8f1;--green-line:#7dccaa;--red:#b93448;--red-soft:#fff0f2;--red-line:#e59aa5;--shadow:0 20px 60px rgba(38,30,69,.11)}
+:root{--bg:#f5f4f8;--text:#20202b;--muted:#707181;--line:#e2e1e9;--primary:#6b3fe7;--primary-soft:#f0ebff;--green:#147653;--green-soft:#e9f8f1;--green-line:#7dccaa;--red:#b93448;--red-soft:#fff0f2;--red-line:#e59aa5;--amber:#95610a;--amber-soft:#fff6e2;--amber-line:#e8c276;--shadow:0 20px 60px rgba(38,30,69,.11)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{min-width:360px;min-height:100vh;margin:0;color:var(--text);background:radial-gradient(circle at 0 0,rgba(107,63,231,.14),transparent 30rem),radial-gradient(circle at 100% 20%,rgba(20,118,83,.08),transparent 28rem),var(--bg);font-family:Manrope,sans-serif}
@@ -24,8 +24,10 @@ header{padding:22px 0 8px}
 .progress{height:8px;margin-bottom:9px;overflow:hidden;border-radius:99px;background:#ecebf0}
 .progress div{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--primary),#9576f1);transition:width .25s}
 .progress-row{display:flex;justify-content:space-between;margin-bottom:25px;color:var(--muted);font-size:11px;font-weight:700}
-.meta{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:17px}
+.meta{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:17px;flex-wrap:wrap}
 .number{padding:7px 12px;border-radius:99px;color:var(--primary);background:var(--primary-soft);font-size:12px;font-weight:800}
+.retry-badge{display:none;padding:7px 12px;border:1px solid var(--amber-line);border-radius:99px;color:var(--amber);background:var(--amber-soft);font-size:12px;font-weight:800}
+.retry-badge.show{display:inline-block}
 .meta-note{color:var(--muted);font-size:11px;font-weight:700}
 h1{margin:0 0 25px;font-size:clamp(19px,3.4vw,28px);line-height:1.4;letter-spacing:-.025em;white-space:pre-line}
 .answers{display:grid;gap:11px}
@@ -48,8 +50,9 @@ h1{margin:0 0 25px;font-size:clamp(19px,3.4vw,28px);line-height:1.4;letter-spaci
 .feedback.good{border:1px solid var(--green-line);color:#105f44;background:var(--green-soft)}
 .feedback.bad{border:1px solid var(--red-line);color:#913144;background:var(--red-soft)}
 .feedback strong{display:block;margin-bottom:4px;font-size:15px}
+.feedback-note{margin-top:6px;font-weight:700;opacity:.85}
 .timer{height:4px;margin-top:11px;overflow:hidden;border-radius:99px;background:rgba(32,32,43,.12)}
-.timer span{display:block;width:100%;height:100%;background:currentColor;transform-origin:left;animation:count 3s linear forwards}
+.timer span{display:block;width:100%;height:100%;background:currentColor;transform-origin:left;animation:count linear forwards}
 .controls{display:flex;justify-content:space-between;gap:10px;margin-top:27px;padding-top:21px;border-top:1px solid var(--line)}
 .btn{min-height:46px;padding:0 18px;border:1px solid transparent;border-radius:13px;font-weight:800}
 .btn:disabled{cursor:not-allowed;opacity:.4}
@@ -66,7 +69,7 @@ h1{margin:0 0 25px;font-size:clamp(19px,3.4vw,28px);line-height:1.4;letter-spaci
 .ring-content span{color:var(--muted);font-size:11px;font-weight:700}
 .result h2{margin:23px 0 7px;font-size:28px}
 .result p{color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;max-width:520px;margin:25px auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;max-width:620px;margin:25px auto}
 .stat{padding:16px;border:1px solid var(--line);border-radius:14px;background:#faf9fc}
 .stat strong{display:block;font-size:24px}
 .stat span{color:var(--muted);font-size:11px}
@@ -80,6 +83,7 @@ footer{padding:0 0 45px;text-align:center}
   .answer{grid-template-columns:33px minmax(0,1fr) 22px;padding:11px}
   .letter{width:32px;height:32px}
   .controls .btn,.result-actions .btn{width:100%}
+  .stats{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -98,7 +102,7 @@ footer{padding:0 0 45px;text-align:center}
 
 <section class="intro" id="intro">
   <div class="container">
-    <p>Выберите один вариант. Правильный ответ сразу выделится зелёным, неправильный — красным. Через 3 секунды откроется следующий вопрос.</p>
+    <p>Выберите один вариант. Правильный ответ выделится зелёным и через 1,7 секунды откроется следующий вопрос. При ошибке переход займёт 3 секунды, а сам вопрос вернётся через 3–4 вопроса, чтобы вы могли исправить ошибку.</p>
   </div>
 </section>
 
@@ -109,6 +113,7 @@ footer{padding:0 0 45px;text-align:center}
 
     <div class="meta">
       <span class="number" id="questionNumber">Вопрос 1</span>
+      <span class="retry-badge" id="retryBadge">Повтор: исправьте ошибку</span>
       <span class="meta-note">Выберите один ответ</span>
     </div>
 
@@ -136,6 +141,7 @@ footer{padding:0 0 45px;text-align:center}
     <div class="stats">
       <div class="stat"><strong id="correctCount">0</strong><span>правильных ответов</span></div>
       <div class="stat"><strong id="incorrectCount">0</strong><span>ошибок</span></div>
+      <div class="stat"><strong id="fixedCount">0</strong><span>исправлено с повтора</span></div>
     </div>
 
     <div class="result-actions">
@@ -262,11 +268,16 @@ const questionBank = [
 {question:"Под  деловой  беседой понимают…",options:["Речевое общение между собеседниками, которые говорят об имидже","Речевое общение между собеседниками, которые обмениваются мнениями о погоде","Речевое общение между собеседниками, которые говорят о семейных проблемах","Речевое общение между собеседниками, которые хотят ближе познакомиться","Речевое общение между собеседниками, которые имеют необходимые полномочия от своих организаций и фирм для установления деловых отношений, решения деловых проблем"],answer:"Речевое общение между собеседниками, которые имеют необходимые полномочия от своих организаций и фирм для установления деловых отношений, решения деловых проблем"}
 ];
 
-const AUTO_DELAY=3000;
+const DELAY_CORRECT=1700;
+const DELAY_WRONG=3000;
+const RETRY_MIN=3;
+const RETRY_MAX=4;
+
 let questions=[];
-let current=0;
-let answers=[];
+let order=[];
+let position=0;
 let timer=null;
+let fixedCount=0;
 const $=id=>document.getElementById(id);
 
 function shuffle(items){
@@ -282,14 +293,26 @@ function startQuiz(){
   questions=shuffle(questionBank).map(item=>({
     question:item.question,
     options:shuffle(item.options),
-    answer:item.answer
+    answer:item.answer,
+    selected:null,
+    attempts:0,
+    wasWrong:false
   }));
-  answers=new Array(questions.length).fill(null);
-  current=0;
+  order=questions.map((item,index)=>index);
+  position=0;
+  fixedCount=0;
 }
 
-function isCorrect(questionIndex,answerIndex){
-  return questions[questionIndex].options[answerIndex]===questions[questionIndex].answer;
+function currentIndex(){
+  return order[position];
+}
+
+function currentQuestion(){
+  return questions[currentIndex()];
+}
+
+function isCorrect(item,answerIndex){
+  return item.options[answerIndex]===item.answer;
 }
 
 function stopTimer(){
@@ -299,21 +322,28 @@ function stopTimer(){
   }
 }
 
-function nextUnanswered(){
-  for(let i=current+1;i<questions.length;i++){
-    if(answers[i]===null)return i;
-  }
-  for(let i=0;i<current;i++){
-    if(answers[i]===null)return i;
-  }
-  return -1;
+function scheduleRetry(questionIndex){
+  const gap=RETRY_MIN+Math.floor(Math.random()*(RETRY_MAX-RETRY_MIN+1));
+  let target=position+gap;
+  if(target>order.length)target=order.length;
+  order.splice(target,0,questionIndex);
+}
+
+function answeredCount(){
+  return questions.filter(item=>item.selected!==null&&isCorrect(item,item.selected)).length;
+}
+
+function allResolved(){
+  return questions.every(item=>item.selected!==null&&isCorrect(item,item.selected));
 }
 
 function render(auto=false){
-  const item=questions[current];
-  const selected=answers[current];
+  const item=currentQuestion();
+  const selected=item.selected;
+  const answered=selected!==null;
 
-  $("questionNumber").textContent=`Вопрос ${current+1} из ${questions.length}`;
+  $("questionNumber").textContent=`Вопрос ${position+1} из ${order.length}`;
+  $("retryBadge").classList.toggle("show",item.attempts>0&&!answered);
   $("questionTitle").textContent=item.question;
 
   const box=$("answers");
@@ -324,7 +354,7 @@ function render(auto=false){
     const label=document.createElement("label");
     label.className="answer";
 
-    if(selected!==null){
+    if(answered){
       label.classList.add("locked");
       if(correct)label.classList.add("correct");
       else if(index===selected)label.classList.add("wrong");
@@ -332,9 +362,9 @@ function render(auto=false){
 
     const input=document.createElement("input");
     input.type="radio";
-    input.name=`question-${current}`;
+    input.name=`question-${position}`;
     input.checked=selected===index;
-    input.disabled=selected!==null;
+    input.disabled=answered;
     input.addEventListener("change",()=>selectAnswer(index));
 
     const letter=document.createElement("span");
@@ -347,8 +377,8 @@ function render(auto=false){
 
     const status=document.createElement("span");
     status.className="status";
-    if(selected!==null&&correct)status.textContent="✓";
-    else if(selected!==null&&index===selected)status.textContent="×";
+    if(answered&&correct)status.textContent="✓";
+    else if(answered&&index===selected)status.textContent="×";
 
     label.append(input,letter,text,status);
     box.appendChild(label);
@@ -356,8 +386,8 @@ function render(auto=false){
 
   showFeedback(auto);
 
-  $("previousButton").disabled=current===0;
-  const last=current===questions.length-1;
+  $("previousButton").disabled=position===0;
+  const last=position===order.length-1;
   $("nextButton").classList.toggle("hidden",last);
   $("submitButton").classList.toggle("hidden",!last);
 
@@ -365,77 +395,98 @@ function render(auto=false){
 }
 
 function selectAnswer(index){
-  if(answers[current]!==null)return;
+  const item=currentQuestion();
+  if(item.selected!==null)return;
 
-  answers[current]=index;
+  const questionIndex=currentIndex();
+  const correct=isCorrect(item,index);
+
+  item.selected=index;
+  item.attempts+=1;
+
+  if(correct&&item.wasWrong)fixedCount+=1;
+  if(!correct){
+    item.wasWrong=true;
+    scheduleRetry(questionIndex);
+  }
+
+  const delay=correct?DELAY_CORRECT:DELAY_WRONG;
+
   render(true);
   stopTimer();
 
   timer=setTimeout(()=>{
     timer=null;
-    const next=nextUnanswered();
+    if(!correct)item.selected=null;
 
-    if(next!==-1){
-      current=next;
+    if(position<order.length-1){
+      position+=1;
       render();
       $("questionCard").scrollIntoView({behavior:"smooth",block:"start"});
     }else{
       showResult();
     }
-  },AUTO_DELAY);
+  },delay);
 }
 
 function showFeedback(auto){
-  const selected=answers[current];
+  const item=currentQuestion();
+  const selected=item.selected;
   const feedback=$("feedback");
   feedback.className="feedback";
   feedback.innerHTML="";
 
   if(selected===null)return;
 
-  const correct=isCorrect(current,selected);
+  const correct=isCorrect(item,selected);
   feedback.classList.add("show",correct?"good":"bad");
 
   const title=document.createElement("strong");
   title.textContent=correct?"✓ Правильный ответ":"× Неправильный ответ";
 
   const answer=document.createElement("div");
-  answer.textContent=`Правильный ответ: ${questions[current].answer}`;
+  answer.textContent=`Правильный ответ: ${item.answer}`;
 
   feedback.append(title,answer);
 
+  if(!correct){
+    const note=document.createElement("div");
+    note.className="feedback-note";
+    note.textContent="Этот вопрос вернётся через 3–4 вопроса: будет шанс исправить ошибку.";
+    feedback.appendChild(note);
+  }else if(item.wasWrong){
+    const note=document.createElement("div");
+    note.className="feedback-note";
+    note.textContent="Ошибка исправлена.";
+    feedback.appendChild(note);
+  }
+
   if(auto){
+    const delay=correct?DELAY_CORRECT:DELAY_WRONG;
     const progress=document.createElement("div");
     progress.className="timer";
-    progress.innerHTML="<span></span>";
+    const bar=document.createElement("span");
+    bar.style.animationDuration=`${delay}ms`;
+    progress.appendChild(bar);
     feedback.appendChild(progress);
   }
 }
 
 function updateProgress(){
-  const completed=answers.filter(item=>item!==null).length;
-  const percent=Math.round(completed/questions.length*100);
+  const solved=answeredCount();
+  const percent=Math.round(solved/questions.length*100);
 
   $("progressFill").style.width=`${percent}%`;
-  $("progressText").textContent=`${completed} / ${questions.length}`;
+  $("progressText").textContent=`${solved} / ${questions.length}`;
   $("progressPercent").textContent=`${percent}%`;
 }
 
 function showResult(){
   stopTimer();
 
-  const unanswered=answers.findIndex(item=>item===null);
-  if(unanswered!==-1){
-    current=unanswered;
-    render();
-    return;
-  }
-
-  const correct=answers.reduce((total,answer,index)=>{
-    return total+(isCorrect(index,answer)?1:0);
-  },0);
-
   const total=questions.length;
+  const correct=answeredCount();
+  const wrong=questions.filter(item=>item.wasWrong).length;
   const percent=Math.round(correct/total*100);
   const degrees=percent*3.6;
 
@@ -447,11 +498,12 @@ function showResult(){
   $("scorePercent").textContent=`${percent}%`;
   $("scoreDetail").textContent=`${correct} из ${total}`;
   $("correctCount").textContent=correct;
-  $("incorrectCount").textContent=total-correct;
+  $("incorrectCount").textContent=wrong;
+  $("fixedCount").textContent=fixedCount;
 
   if(percent>=90){
     $("resultTitle").textContent="Отличный результат!";
-    $("resultMessage").textContent="Почти все ответы правильные.";
+    $("resultMessage").textContent="Почти все вопросы закрыты правильно.";
   }else if(percent>=75){
     $("resultTitle").textContent="Хороший результат!";
     $("resultMessage").textContent="Основные темы усвоены хорошо.";
@@ -467,8 +519,8 @@ function showResult(){
 }
 
 function reviewErrors(){
-  const firstWrong=answers.findIndex((answer,index)=>answer!==null&&!isCorrect(index,answer));
-  current=firstWrong!==-1?firstWrong:0;
+  const firstWrong=order.findIndex(index=>questions[index].wasWrong);
+  position=firstWrong!==-1?firstWrong:0;
 
   $("resultCard").classList.remove("show");
   $("questionCard").classList.remove("hidden");
@@ -492,16 +544,16 @@ function restart(){
 
 $("previousButton").addEventListener("click",()=>{
   stopTimer();
-  if(current>0){
-    current--;
+  if(position>0){
+    position-=1;
     render();
   }
 });
 
 $("nextButton").addEventListener("click",()=>{
   stopTimer();
-  if(current<questions.length-1){
-    current++;
+  if(position<order.length-1){
+    position+=1;
     render();
   }
 });
